@@ -1,7 +1,7 @@
 /* Catalogue Thiên Thanh – dữ liệu sản phẩm.
    gia: giá lẻ (số, VNĐ). Để null nếu chưa có -> hiển thị "Liên hệ".
    anh: [id ảnh Google Drive, nhãn]. Ảnh đã tải về nằm ở img/<id>.jpg */
-var HOTLINE = "";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
+var HOTLINE = "0901 038 389";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
 var ZALO = "";           // để trống = dùng HOTLINE
 
 var NHOM = [
