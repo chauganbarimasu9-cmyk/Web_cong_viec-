@@ -131,7 +131,7 @@ function veTrangChu(){
   $("gan-day").innerHTML = gd.map(theSp).join("");
   $("noi-bat").innerHTML = sp.filter(function(p){return giaBan(p);}).slice(0,10).map(theSp).join("");
   var so = zalo.hotline || zalo.khach;
-  $("lh-so").textContent = so ? "Thiên Thanh · "+so : "Thiên Thanh";
+  $("lh-so").textContent = so ? "Tín Thuận Phát · "+so : "Tín Thuận Phát";
   $("lk-goi").href = so ? "tel:"+soDt(so) : "#";
   $("khung-goi-dn").classList.toggle("an", laDL());
 }
@@ -184,7 +184,7 @@ function chep(txt){
   return Promise.resolve(chepCu(txt));
 }
 function chepCu(txt){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);return ok;}
-window.chepBaoGia=function(ma){var p=timSp(ma); chep("Thiết bị vệ sinh Thiên Thanh\n"+dongBaoGia(p)).then(function(){bao("Đã chép báo giá. Dán vào Zalo để gửi khách.");});};
+window.chepBaoGia=function(ma){var p=timSp(ma); chep("Tín Thuận Phát – Thiết bị vệ sinh Thiên Thanh\n"+dongBaoGia(p)).then(function(){bao("Đã chép báo giá. Dán vào Zalo để gửi khách.");});};
 function soZalo(){ return (laDL()&&zalo.daily) ? zalo.daily : (zalo.khach||zalo.hotline); }
 window.moZalo=function(txt){
   var so=soDt(soZalo());
@@ -209,7 +209,7 @@ window.anhGuiKhach=function(ma){
     x.fillStyle="#fff"; x.font="bold "+f+"px Arial"; x.fillText(p.ma+"  "+p.ten, f*0.8, H+f*1.35);
     x.fillStyle="#ffd34d"; x.font="bold "+Math.round(f*1.1)+"px Arial"; x.fillText(p.gia?"Giá: "+tien(p.gia):"Giá: Liên hệ", f*0.8, H+f*2.75);
     x.fillStyle="#cfe0f5"; x.font=Math.round(f*0.62)+"px Arial"; x.textAlign="right";
-    x.fillText("Thiên Thanh · Uy Tín – Hòa Thuận – Phát Triển", W-f*0.8, H+f*2.7);
+    x.fillText("Tín Thuận Phát · Uy Tín – Hòa Thuận – Phát Triển", W-f*0.8, H+f*2.7);
     c.toBlob(function(b){
       var file=new File([b],"ThienThanh-"+p.ma+".jpg",{type:"image/jpeg"});
       if(navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],title:p.ma}).catch(function(){});
@@ -268,7 +268,7 @@ window.datHang=function(){
   }).catch(function(e){ bao("Chưa gửi được đơn: "+e.message+". Thử lại giúp em."); });
 };
 function noiDungDon(d){
-  var t="ĐƠN HÀNG THIÊN THANH – "+d.ma+"\n"+(d.loai==="Đại lý"?"Đại lý: "+(phien&&phien.ten||"")+"\n":"")+
+  var t="ĐƠN HÀNG TÍN THUẬN PHÁT – "+d.ma+"\n"+(d.loai==="Đại lý"?"Đại lý: "+(phien&&phien.ten||"")+"\n":"")+
     "Người nhận: "+d.kh.ten+"\nSĐT: "+d.kh.sdt+(d.kh.dc?"\nĐịa chỉ: "+d.kh.dc:"")+"\n----\n";
   d.dong.forEach(function(r,i){ t+=(i+1)+". "+r.ma+" "+(r.ten||"")+" x "+r.sl+(r.gia?" = "+tien(r.gia*r.sl):" (liên hệ giá)")+"\n"; });
   t+="----\nTạm tính: "+tien(d.tong)+(d.kh.ghi?"\nGhi chú: "+d.kh.ghi:"");
