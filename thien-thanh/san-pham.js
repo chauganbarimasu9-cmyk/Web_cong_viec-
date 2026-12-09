@@ -1,7 +1,7 @@
 /* Catalogue Thiên Thanh – dữ liệu sản phẩm.
    gia: giá lẻ (số, VNĐ). Để null nếu chưa có -> hiển thị "Liên hệ".
    anh: [id ảnh Google Drive, nhãn]. Ảnh đã tải về nằm ở img/<id>.jpg */
-var HOTLINE = "0901 038 389";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
+var HOTLINE = "0788 696 819";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
 var ZALO = "";           // để trống = dùng HOTLINE
 
 var NHOM = [
@@ -9,7 +9,8 @@ var NHOM = [
   {ma:"2K", ten:"Bồn cầu 2 khối"},
   {ma:"XOM", ten:"Bồn cầu xổm & két treo"},
   {ma:"LVB", ten:"Lavabo"},
-  {ma:"TIEU", ten:"Bồn tiểu nam"}
+  {ma:"TIEU", ten:"Bồn tiểu nam"},
+  {ma:"SALE", ten:"Sale – Thanh lý"}
 ];
 
 var SAN_PHAM = [
