@@ -1,0 +1,70 @@
+/* Catalogue Thiên Thanh – dữ liệu sản phẩm.
+   gia: giá lẻ (số, VNĐ). Để null nếu chưa có -> hiển thị "Liên hệ".
+   anh: [id ảnh Google Drive, nhãn]. Ảnh đã tải về nằm ở img/<id>.jpg */
+var HOTLINE = "";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
+var ZALO = "";           // để trống = dùng HOTLINE
+
+var NHOM = [
+  {ma:"1K", ten:"Bồn cầu 1 khối"},
+  {ma:"2K", ten:"Bồn cầu 2 khối"},
+  {ma:"XOM", ten:"Bồn cầu xổm & két treo"},
+  {ma:"LVB", ten:"Lavabo"},
+  {ma:"TIEU", ten:"Bồn tiểu nam"}
+];
+
+var SAN_PHAM = [
+ {ma:"CK30", ten:"Slim", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối. Men Ultra Ceramic chống bám bẩn, kháng khuẩn. Xả 2 nút 3.5L/6L. Nắp êm. Xả Triple Vortex + Siphon Jet.", kt:"373 × 690 × 765 mm",
+  anh:[["1CfRHIkw7vB3j6H13p7SBT2XxVLso0XFw","Phối cảnh"],["1VGgxhD4cQWoQnRzwvqVOsHbQfbLQSwCe","Phối cảnh 2"],["1yxRxst04P_cQ-33RqDIsRV0Zlv-fKjHD","Thông số"]]},
+ {ma:"CK32", ten:"Vege", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối. Men Ultra Ceramic. Xả 2 nút 3.5L/6L. Nắp êm. Xả Double Vortex + Wash Down, vành Rimless không khe rãnh.", kt:"392 × 725 × 680 mm",
+  anh:[["1kUDDm2p6BpD7-n5Xma8toSQvNk3sbreU","Phối cảnh"],["1oSrRc5rCp1X9gWHZpkhvKV6N-s5cNzKx","Phối cảnh 2"],["1HQwF1b2kufCmH8djnJFBW2wl1dnR7r15","Thông số"],["1U7ol3tAB5wzFIGb0sJ2NpO0D71Q9SGbR","Ảnh thật"],["1u87sAKosAWY586Kf5EJRCJCgDPEdXknY","Ảnh thật 2"]]},
+ {ma:"CK66", ten:"Galaxy", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối, nắp êm, men Nano chống bám bẩn.", kt:"",
+  anh:[["1_1Iihhh6e3fWeqzKQhwOcBPjbQyPKj6x","Phối cảnh"],["1xw71S5y0noMLZcGGhKN-D_FlOUS9B9cy","Phối cảnh 2"],["1TvIr_GEyV1StLMP3PXuE7QB8VKR_Jv2P","Ảnh thật"],["1xsUxRxNijEqkIEejNIsD8Yn6sPmpbFMR","Ảnh thật 2"],["1tIBFVZijynOwxHQ1oajg2TlNuGuOTJZa","Ảnh thật 3"]]},
+ {ma:"CK67", ten:"Water", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối, nắp êm, men Nano chống bám bẩn.", kt:"",
+  anh:[["1oAm9QGty1CdCsBcia3pGcM0K6y9Nn_3z","Phối cảnh"],["1TlCO69GNvwTQCc2gSre4M3WQF2sgdQhV","Phối cảnh 2"],["1Z-blsfxhtJm_XeujRmCZA3J8adyikxiG","Ảnh thật"],["1wUAuLhz-9YliggRVRMLn2THMmJswzzT-","Ảnh thật 2"]]},
+ {ma:"CK69", ten:"River", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối, nắp êm, men Nano chống bám bẩn.", kt:"",
+  anh:[["1F0kiFfRazDkxShDa-hDbt-b1P7AfiWRk","Phối cảnh"],["1K2bnzqEBZVGNJOok5KyZE6FACnMH-BUg","Phối cảnh 2"],["1JbwfKe7Gg2LCu1Wpqw6fY_oR3S9oPOkv","Ảnh thật"],["1JtHooKELv_86TYQMlydq8LoRE2FV1B_V","Ảnh thật 2"],["18Q1fO9d_B5_gfaktptVPBtktKm_ZfWfV","Ảnh thật 3"]]},
+ {ma:"CK79", ten:"Everest", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối, nắp êm, men Nano chống bám bẩn.", kt:"",
+  anh:[["1jYxA4KO_t0VBZDU5lLZ3JT12NM2-stV_","Phối cảnh"],["1sdEvBwOClZjIT4q-yxOIWPqXZUWkER9n","Phối cảnh 2"],["1RIexfJkcQpXCkqNAaLsJVCnHYuYySbT6","Ảnh thật"],["1noMSuhZAzId8rGeLgR03Kt9YmLwK7o_S","Ảnh thật 2"]]},
+ {ma:"CK99", ten:"Lux", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối dáng liền khối hiện đại, nắp êm mỏng.", kt:"",
+  anh:[["1navZliW0nXoWDGEMKeeIkG8wIeFBYhlK","Phối cảnh"],["1_PPGDhFGvNf-ikszaecvIJw2weZb5Mdz","Phối cảnh 2"],["1YGx8VCzh2WufaiwGdee1xXiPpQw-Io6E","Ảnh thật"],["1n1-pDrRpz2WFpFGkw4IOBqUXwnstLyEi","Ảnh thật 2"]]},
+ {ma:"CKA300", ten:"", nhom:"1K", gia:null, mota:"Bồn cầu 1 khối dáng tròn liền khối, nắp êm mỏng.", kt:"",
+  anh:[["1G90FzvifQdPt-4F5zNajb1YIgryW0wDK","Phối cảnh"],["1Tc0R3MdBb2MYhnyeCNzzr9_4dLhGGC8w","Phối cảnh 2"],["1JT3NHJemtvEEQIZ247eG5560Hd4VqjdA","Ảnh thật"],["1exS-8XLKYKvOt8p3i7wbqDTNvUU6sDqT","Ảnh thật 2"]]},
+ {ma:"CD48", ten:"King", nhom:"2K", gia:null, mota:"Bồn cầu 2 khối, nắp êm.", kt:"",
+  anh:[["1dAAhpsPSgukCrpzosUp8Je2cPV1e3OPO","Phối cảnh"],["171ZNiKDxuAYjsmVZg8Ks45o-hQJK0q5K","Phối cảnh 2"],["1mFEIYXrvaGTSeZbD3G4PKN5rDPsDwffa","Ảnh thật"]]},
+ {ma:"CD44", ten:"Queen", nhom:"2K", gia:null, mota:"Bồn cầu 2 khối, nắp êm.", kt:"",
+  anh:[["1oWd7CJQPr6vBj2YitRCmVW8M0V58vO24","Phối cảnh"],["1kTvbfQG3Iwi8MmyrIwcUY7B69Bv5oDmk","Phối cảnh 2"],["1Zz9VYrR78AHoW2u24q3EefcChro9mTvT","Ảnh thật"]]},
+ {ma:"CD70", ten:"Sand", nhom:"2K", gia:null, mota:"Bồn cầu 2 khối, nắp êm, nút xả nhấn trên két.", kt:"",
+  anh:[["1U0EsgfpAj9ul6B0tzGujeADsEZBCb0Nd","Phối cảnh"],["1n4R8TGKbXIJ_SvByxCT5XNpUKOHlqp7s","Phối cảnh 2"],["1b-p9DdLJOTMQI1zPLwV3cTWr8SAB2Vjs","Ảnh thật"]]},
+ {ma:"CD07G", ten:"Ruby", nhom:"2K", gia:null, mota:"Bồn cầu 2 khối, phụ kiện tay gạt, nắp thường.", kt:"",
+  anh:[["1m8-JvqIBlXz7pyMQfrqWuHmnpj_55rdC","Phối cảnh"],["1WHrb5UgN9kywVpxMqeferrqlcVDOyqTQ","Phối cảnh 2"],["1-OJsLtwu1ZZavbuYK89EqvYR3H2BqCIV","Ảnh thật"],["1pr6ZJaUivZY90GMW_p2JRk3y1XfKoJeL","Ảnh thật 2"]]},
+ {ma:"CE01", ten:"Era", nhom:"2K", gia:null, mota:"Bồn cầu 2 khối, tay gạt, nắp thường.", kt:"",
+  anh:[["1UEPlcm1AahVBNLCbRHOsD-8Sxh835-f0","Phối cảnh"],["1xNKtJR17GPBiWLkdCDQpTgTbgU6hTn5V","Phối cảnh 2"],["1qPuaXIOew-16MtYH7NdjUJzdrO0-fV3r","Ảnh thật"]]},
+ {ma:"CT04", ten:"Xổm + két treo", nhom:"XOM", gia:null, mota:"Bồn cầu xổm kèm thùng nước treo tường, tay gạt.", kt:"",
+  anh:[["1McJ6acOautdazPuRv0arYB7vuS3s8Xmi","Phối cảnh"],["1x78UUrR-G6LawOw5_E6NczyatpCXEVPZ","Ảnh thật"]]},
+ {ma:"LD01", ten:"Lavabo đặt bàn", nhom:"LVB", gia:1190000, mota:"Lavabo đặt dương bàn, dáng chữ nhật. Men Nano chống bám bẩn, diệt khuẩn. Giá chưa gồm mặt đá.", kt:"491 × 375 × 133 mm",
+  anh:[["1O8o3qKyyHkCZ9peWKw-YZGl5nsHlEJ_n","Phối cảnh"],["1dSypuuBmH2HGeobzumWrPLlEcZ1aDXyl","Phối cảnh 2"],["1H_ubg8ZTT2fEZ7ABgfC2XMd7flnNkcjj","Thông số"]]},
+ {ma:"LD02", ten:"Lavabo đặt bàn", nhom:"LVB", gia:1230000, mota:"Lavabo đặt dương bàn, dáng bát tròn. Men Nano. Giá chưa gồm mặt đá.", kt:"400 × 400 × 170 mm",
+  anh:[["15sqfvfGPhdBMVhgrtJNa_ZMqMrAisv4Q","Phối cảnh"],["1ZP4exJeGlU9s-fIG8L3G4krtvVZpSRZa","Phối cảnh 2"],["1xMdXK_09iR-hr6m_g6_JGcDDciRhnGz4","Thông số"]]},
+ {ma:"LD03", ten:"Lavabo đặt bàn", nhom:"LVB", gia:1230000, mota:"Lavabo đặt dương bàn, dáng oval. Men Nano. Giá chưa gồm mặt đá.", kt:"510 × 425 × 180 mm",
+  anh:[["1iQs5izAnHh-UsKnHrqzlKdEQHqdg_6x4","Phối cảnh"],["1YxRtrduxonk74F3cO6asF2vw7i9hI3hY","Phối cảnh 2"],["1TInV-DclXP_SL4r4wSxOO1MQpdRk36X1","Thông số"]]},
+ {ma:"LD05", ten:"Lavabo đặt bàn", nhom:"LVB", gia:1590000, mota:"Lavabo đặt dương bàn, dáng trụ tròn. Men Nano. Giá chưa gồm mặt đá.", kt:"415 × 415 × 150 mm",
+  anh:[["1bKgT3OfQurxou3J2MI3Y19DJIfi3uyYy","Phối cảnh"],["1PxlRdUEHX27aJE5W-eOpXkHLjhcU5gba","Phối cảnh 2"],["1juTW_fSAPDqcm2S7LgbdcT-vzJ_uFtXR","Thông số"]]},
+ {ma:"LB01", ten:"Lavabo âm bàn", nhom:"LVB", gia:null, mota:"Lavabo âm bàn dáng oval, men Nano kháng khuẩn.", kt:"",
+  anh:[["17VKr1v-GiZAf59W0Gmw9HRoo3UEeg0dI","Phối cảnh"],["1PXpbK3Sg-jScm1OanQGDc4ekrTwEyLVJ","Phối cảnh 2"],["1yM2SVTR69igGieBlGSYhqm1kxXGCgT0-","Ảnh thật"]]},
+ {ma:"LT03", ten:"Lavabo treo + chân treo", nhom:"LVB", gia:590000, giaPhu:"Chân treo PT03: 470.000 đ", mota:"Lavabo treo tường kết hợp chân treo PT03. Men Nano chống bám bẩn, diệt khuẩn.", kt:"Lavabo 487 × 427 × 190 mm · Chân 285 × 215 × 368 mm",
+  anh:[["1E5nSiyEhTpksxqAgP44XvSYtIU6lJ1F3","Phối cảnh"],["1pPYR2hcId18Nsz7K4gCAkpnRb5B5V8-B","Phối cảnh 2"],["1-Lk2Vd_bnaLXd210tZxI-4W2TOpIdWRU","Thông số"]]},
+ {ma:"LT04", ten:"Lavabo treo tường", nhom:"LVB", gia:null, mota:"Lavabo treo tường, men Nano kháng khuẩn.", kt:"490 × 200 × 425 mm",
+  anh:[["1hhMDTwha9L6i2o1xplwHD9I9HxVGPlUv","Phối cảnh"],["1VqCdGhZbO9lKmV-3Q8GrxANmKwIzIzfW","Ảnh thật"],["1h2pVpXwedBRxYIU2bXug57Om-uJ4dctx","Ảnh thật 2"],["1OesZ2MKy7hRdO0iD9ROEquUFX5PBEPfA","Ảnh thật 3"]]},
+ {ma:"LT04-CD", ten:"Lavabo LT04 + chân dài", nhom:"LVB", gia:null, mota:"Lavabo LT04 kết hợp chân dài đứng sàn.", kt:"",
+  anh:[["1ywPRnxsX7suiZSZydCiK4f6k9AKHFrnw","Phối cảnh"],["1_OAK8u9oBbmuWCvCGJrwVxUSq6OAmp8A","Ảnh thật"],["12LxfPTRV7MpC6ZLnSOCZWReV7MnKYapk","Ảnh thật 2"]]},
+ {ma:"LT04-CT", ten:"Lavabo LT04 + chân treo", nhom:"LVB", gia:null, mota:"Lavabo LT04 kết hợp chân treo (chân lửng).", kt:"",
+  anh:[["11DR5Ej4C0XpMwFM15IpY7GE9o0fCngWZ","Phối cảnh"],["1hGnCR7kJeMI7f2iwS2nW278XM0vpZ5_p","Ảnh thật"]]},
+ {ma:"LV02", ten:"Lavabo vuông + chân", nhom:"LVB", gia:null, mota:"Lavabo vuông treo tường kèm chân lavabo.", kt:"",
+  anh:[["1mcRNvghpLUgn0QliArlFRCuzQxFuZZAx","Phối cảnh"],["1ogca64jUpwFZeHMCtnfGCcxMl2CEjHgt","Phối cảnh 2"],["10YwDTLyl90fR0BR72Xh-eC638RcjZowP","Ảnh thật"],["1RRxOEgaWLwc7eEohWW54yyozafn86WuS","Ảnh thật 2"]]},
+ {ma:"UT14", ten:"Bồn tiểu nam", nhom:"TIEU", gia:950000, mota:"Bồn tiểu nam treo tường, hệ thống xả vành. Men Nano chống bám bẩn, diệt khuẩn.", kt:"262 × 322 × 730 mm",
+  anh:[["1iood6z2BNI_WTAh688YVBAcJIZNw-3NA","Phối cảnh"],["1OFDF20Uf_rD6J1BoNAfIAkptgLX5z7-r","Phối cảnh 2"],["1SDffj6tV3loAWzAUQyqubVuNvTDCghL0","Thông số"]]},
+ {ma:"UT15", ten:"Bồn tiểu nam", nhom:"TIEU", gia:null, mota:"Bồn tiểu nam treo tường, men Nano kháng khuẩn.", kt:"",
+  anh:[["1nJo6ZFbkl7QBl7C9ozutnArrdd1UeFn8","Phối cảnh"],["1zPzrcyf3cqBb8umRCTbBvEl0BiuPIDJ_","Ảnh thật"]]},
+ {ma:"UT01", ten:"Bồn tiểu nam", nhom:"TIEU", gia:null, mota:"Bồn tiểu nam treo tường dáng tròn, men Nano kháng khuẩn.", kt:"",
+  anh:[["1zjBP9WmlE-2sxkOrahlybj96QoqiGYo0","Phối cảnh"],["1f-MzPRyMPRIPewvBiszK1DF8XQ9NvAha","Phối cảnh 2"],["1SxJjUldRyxdTqzb9Fdo2vOGDoW1cNTkH","Ảnh thật"]]}
+];
