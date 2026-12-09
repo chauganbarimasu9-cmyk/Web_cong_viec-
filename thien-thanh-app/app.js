@@ -184,7 +184,7 @@ function chep(txt){
   return Promise.resolve(chepCu(txt));
 }
 function chepCu(txt){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(t);return ok;}
-window.chepBaoGia=function(ma){var p=timSp(ma); chep("Tín Thuận Phát – Thiết bị vệ sinh Thiên Thanh\n"+dongBaoGia(p)).then(function(){bao("Đã chép báo giá. Dán vào Zalo để gửi khách.");});};
+window.chepBaoGia=function(ma){var p=timSp(ma); chep("Tín Thuận Phát – Chuyên Doanh TBVS\n"+dongBaoGia(p)).then(function(){bao("Đã chép báo giá. Dán vào Zalo để gửi khách.");});};
 function soZalo(){ return (laDL()&&zalo.daily) ? zalo.daily : (zalo.khach||zalo.hotline); }
 window.moZalo=function(txt){
   var so=soDt(soZalo());
