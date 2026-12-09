@@ -1,7 +1,7 @@
 {
-  "name": "Thiên Thanh – Đặt hàng",
-  "short_name": "Thiên Thanh",
-  "description": "Xem hình, giá, tồn kho và đặt hàng thiết bị vệ sinh Thiên Thanh",
+  "name": "Tín Thuận Phát – Đặt hàng",
+  "short_name": "Tín Thuận Phát",
+  "description": "Xem hình, giá, tồn kho và đặt hàng thiết bị vệ sinh Thiên Thanh tại Tín Thuận Phát",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
