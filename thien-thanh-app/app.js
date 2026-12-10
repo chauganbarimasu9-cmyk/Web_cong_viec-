@@ -57,7 +57,10 @@ function api(dl){
     .then(function(j){ if(j.loi) throw new Error(j.loi); return j; });
 }
 function apDuLieu(j){
-  if(j.nhom && j.nhom.length) nhom = j.nhom;
+  if(j.nhom && j.nhom.length){   // nhóm trong Sheets trước, thêm nhóm catalogue mà Sheets chưa có
+    var coSan={}; j.nhom.forEach(function(n){coSan[n.ma]=1;});
+    nhom = j.nhom.concat((window.NHOM||[]).filter(function(n){return !coSan[n.ma];}));
+  }
   if(j.lienHe){ zalo.khach=j.lienHe.zaloKhach||zalo.khach; zalo.daily=j.lienHe.zaloDaiLy||zalo.daily; zalo.hotline=j.lienHe.hotline||zalo.hotline; }
   (j.sp||[]).forEach(function(r){
     var p = timSp(r.ma);
