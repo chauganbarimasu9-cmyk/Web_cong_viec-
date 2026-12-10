@@ -3,8 +3,8 @@
    Để trống = chạy BẢN THỬ (giá lẻ lấy từ catalogue, giá sỉ và tồn kho là số thử). */
 var CAU_HINH = {
   API_URL: "https://script.google.com/macros/s/AKfycbzQ5x8K-9CyeSu18HBqKVAiiZRrHgMbTNJlKR6bcSBoZ0oc1WErlE0JQJ4qfW68nAor/exec",
-  ZALO_KHACH: "",   // số Zalo nhận đơn khách lẻ, ví dụ "0901234567"
+  ZALO_KHACH: "0788696819",   // số Zalo nhận đơn khách lẻ
   ZALO_DAILY: "",   // số Zalo nhận đơn đại lý (trống = dùng ZALO_KHACH)
-  HOTLINE: "",
+  HOTLINE: "0788 696 819",
   THU_MUC_ANH: "../thien-thanh/img/"   // ảnh dùng chung với catalogue
 };

@@ -2,7 +2,7 @@
    gia: giá lẻ (số, VNĐ). Để null nếu chưa có -> hiển thị "Liên hệ".
    anh: [id ảnh Google Drive, nhãn]. Ảnh đã tải về nằm ở img/<id>.jpg */
 var HOTLINE = "0788 696 819";        // ví dụ "0901 234 567" – chị gửi số thì điền vào đây
-var ZALO = "";           // để trống = dùng HOTLINE
+var ZALO = "0788696819";
 
 var NHOM = [
   {ma:"1K", ten:"Bồn cầu 1 khối"},
