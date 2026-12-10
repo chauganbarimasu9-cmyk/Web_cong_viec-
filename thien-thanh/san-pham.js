@@ -151,5 +151,5 @@ var SAN_PHAM = [
  {ma:"GKS-SD", ten:"Gạch kính Sọc đũa", nhom:"GKS", gia:55000, giaPhu:"Giá 1 viên", mota:"Gạch kính lấy sáng, vân sọc đũa.",
   anh:[["GKS-SD","Ảnh mẫu"]]},
  {ma:"BK990", ten:"Bồn cầu (thanh lý)", nhom:"SALE", gia:2199000, mota:"Hàng sale – thanh lý, số lượng có hạn.",
-  anh:[["BK990","Ảnh thật"]]}
+  anh:[["BK990-phoi-canh","Phối cảnh"],["BK990","Ảnh thật"]]}
 ];
