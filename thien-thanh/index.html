@@ -25,7 +25,7 @@ a{color:inherit}
 .ten-hang h1{margin:0;font-size:28px;letter-spacing:.5px}
 .ten-hang .phu-de{margin:2px 0 0;font-size:14px;opacity:.85;text-transform:uppercase;letter-spacing:2px}
 .slogan{margin-top:10px;display:inline-block;padding:6px 14px;border:1px solid rgba(255,255,255,.55);border-radius:30px;font-weight:600;font-size:15px;letter-spacing:.5px}
-.lien-he-dau{display:flex;gap:10px;flex-wrap:wrap}
+.lien-he-dau{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .nut{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
 .nut-trang{background:#fff;color:var(--xanh)}
 .nut-zalo{background:#0068ff;color:#fff}
@@ -91,6 +91,9 @@ main{max-width:1180px;margin:auto;padding:18px}
 footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 .chan{max-width:1180px;margin:auto;padding:22px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:14px}
 .chan b{color:#fff}
+.qr-dau{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:12px;font-weight:600;text-align:center;line-height:1.25}
+.qr-dau img{background:#fff;padding:5px;border-radius:10px;width:104px;height:104px}
+@media (max-width:760px){.qr-dau{display:none}}
 .qr-chan{display:flex;align-items:center;gap:10px;color:#cfe0f5;text-decoration:none;font-size:13px}
 .qr-chan img{background:#fff;padding:4px;border-radius:8px}
 .nhan-moi{position:absolute;right:8px;top:8px;background:#1f7ae0;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
@@ -132,6 +135,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     <div class="lien-he-dau">
       <a class="nut nut-zalo lk-zalo an" target="_blank" rel="noopener">Zalo tư vấn</a>
       <a class="nut nut-trang lk-goi an">📞 <span class="so-hl"></span></a>
+      <a class="qr-dau" href="../thien-thanh-app/" title="Quét mã để mở app đặt hàng"><img src="img/qr-app.png" alt="Mã QR mở app đặt hàng" width="104" height="104"><span>Quét mở<br>app đặt hàng</span></a>
     </div>
   </div>
 </header>
