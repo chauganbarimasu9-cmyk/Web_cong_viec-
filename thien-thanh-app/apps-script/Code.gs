@@ -25,6 +25,7 @@ function doPost(e) {
     if (d.a === 'dangNhap') return traVe(dangNhap(d.u, d.p));
     if (d.a === 'don') return traVe(ghiDon(d));
     if (d.a === 'donToi') return traVe(donCuaToi(d.token));
+    if (d.a === 'yeuCau') return traVe(ghiYeuCau(d));
     return traVe({ loi: 'Yêu cầu không hợp lệ' });
   } catch (err) {
     return traVe({ loi: String(err.message || err) });
@@ -125,6 +126,32 @@ function layDanhSach(token) {
 function idDrive(s) {
   var m = String(s).match(/[-\w]{25,}/);
   return m ? m[0] : '';
+}
+
+/* ---------- Khách để lại số nhận báo giá (trang YeuCau, tự tạo nếu chưa có) ---------- */
+function ghiYeuCau(d) {
+  var ten = String(d.ten || '').trim().slice(0, 80);
+  var sdt = String(d.sdt || '').replace(/[^\d+ ]/g, '').trim().slice(0, 20);
+  var nd = String(d.nd || '').trim().slice(0, 500);
+  var nguon = String(d.nguon || '').slice(0, 30);
+  if (sdt.replace(/\D/g, '').length < 9) return { loi: 'Số điện thoại chưa đúng.' };
+  var khoa = LockService.getScriptLock(); khoa.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('YeuCau');
+    if (!sh) {
+      sh = ss.insertSheet('YeuCau');
+      sh.appendRow(['Thời gian', 'Tên', 'SĐT', 'Cần tư vấn', 'Nguồn', 'Trạng thái']);
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([new Date(), ten, "'" + sdt, nd, nguon, 'Mới']);
+  } finally { khoa.releaseLock(); }
+  try {
+    var den = String(caiDat().EMAIL_BAO_DON || '').trim();
+    if (den) MailApp.sendEmail(den, 'Khách cần báo giá – ' + (ten || sdt),
+      'Tên: ' + ten + '\nSĐT: ' + sdt + '\nCần tư vấn: ' + nd + '\nTừ: ' + nguon +
+      '\n\nXem trang YeuCau trong Google Sheets:\n' + SpreadsheetApp.getActive().getUrl());
+  } catch (e) { console.log('Không gửi được email yêu cầu: ' + e); }
+  return { ok: true };
 }
 
 /* ---------- Đơn hàng ---------- */
