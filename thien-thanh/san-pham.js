@@ -206,3 +206,30 @@ var COMBO = [
   {ten: "Combo tiết kiệm 2 khối + lavabo treo", ma: ["CD48", "LT04"], giaCombo: null},
   {ten: "Combo cao cấp", ma: ["CK99", "LV02"], giaCombo: null}
 ];
+
+/* Tin tức & khuyến mãi mặc định. Khi Google Sheets có trang TinTuc (có ít nhất 1 bài) thì web và app lấy bài từ Sheets.
+   ngay: "dd/mm/yyyy"; loai: "Khuyến mãi" hoặc "Tin tức"; anh: mã ảnh trong img/ (tuỳ chọn); ma: mã sản phẩm liên quan (tuỳ chọn). */
+var TIN_TUC = [
+  {ngay: "10/12/2026", loai: "Tin tức", tieuDe: "Ra mắt app đặt hàng Tín Thuận Phát",
+   tomTat: "Xem giá, phối bộ phòng tắm, lưu báo giá PDF và đặt hàng qua Zalo ngay trên điện thoại.",
+   noiDung: ["Khách có thể xem hình, giá bán lẻ, thêm vào giỏ và gửi đơn qua Zalo cho cửa hàng.",
+             "App có ô tính số gạch theo m², phối bộ phòng tắm và lưu báo giá ra PDF.",
+             "Cài app ra màn hình điện thoại: quét mã QR trên catalogue hoặc mở link app rồi chọn Thêm vào màn hình chính."]},
+  {ngay: "10/12/2026", loai: "Khuyến mãi", tieuDe: "Thanh lý bộ BK990 giá 2.199.000 đ", ma: "BK990", anh: "BK990-phoi-canh",
+   tomTat: "Hàng sale – thanh lý, số lượng có hạn.",
+   noiDung: ["Bộ BK990 đang thanh lý giá 2.199.000 đ, số lượng có hạn.", "Gọi hoặc nhắn Zalo 0788 696 819 để giữ hàng."]},
+  {ngay: "10/12/2026", loai: "Tin tức", tieuDe: "Hàng mới về: 37 mẫu gạch bông gió", ma: "BM005",
+   tomTat: "Gạch bông gió nhiều hoa văn cho tường rào, vách ngăn, giá 29.900 đ/viên.",
+   noiDung: ["Cửa hàng vừa về 37 mẫu gạch bông gió (BM001–BM039), giá 29.900 đ/viên.",
+             "Khoảng 25 viên cho 1 m². Trên app có ô nhập số m² để tính sẵn số viên và thành tiền."]}
+];
+
+/* Kiểu / kích thước để lọc (tự tính từ mô tả và kích thước). */
+var KIEU_LOC = [
+  {ma: "lvb-dat", ten: "Lavabo đặt bàn", hop: function (p) { return p.nhom === "LVB" && /đặt (dương )?bàn/i.test(p.mota || ""); }},
+  {ma: "lvb-am", ten: "Lavabo âm bàn", hop: function (p) { return p.nhom === "LVB" && /âm bàn/i.test(p.mota || ""); }},
+  {ma: "lvb-treo", ten: "Lavabo treo tường", hop: function (p) { return p.nhom === "LVB" && /treo tường/i.test(p.mota || ""); }},
+  {ma: "bc-gon", ten: "Bồn cầu gọn (dài dưới 700 mm)", hop: function (p) { var d = dai(p); return /^(1K|2K)$/.test(p.nhom) && d && d < 700; }},
+  {ma: "bc-lon", ten: "Bồn cầu dài từ 700 mm", hop: function (p) { var d = dai(p); return /^(1K|2K)$/.test(p.nhom) && d >= 700; }}
+];
+function dai(p) { var m = String(p.kt || "").match(/(\d{3,4})\s*×/); return m ? +m[1] : 0; }
