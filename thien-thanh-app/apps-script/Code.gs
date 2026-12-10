@@ -26,6 +26,7 @@ function doPost(e) {
     if (d.a === 'don') return traVe(ghiDon(d));
     if (d.a === 'donToi') return traVe(donCuaToi(d.token));
     if (d.a === 'yeuCau') return traVe(ghiYeuCau(d));
+    if (d.a === 'tin') return traVe(layTin());
     return traVe({ loi: 'Yêu cầu không hợp lệ' });
   } catch (err) {
     return traVe({ loi: String(err.message || err) });
@@ -128,6 +129,24 @@ function idDrive(s) {
   return m ? m[0] : '';
 }
 
+/* ---------- Tin tức & khuyến mãi (trang TinTuc, tự tạo nếu chưa có) ---------- */
+function layTin() {
+  var ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName('TinTuc');
+  if (!sh) {
+    sh = ss.insertSheet('TinTuc');
+    sh.appendRow(['Ngày', 'Loại', 'Tiêu đề', 'Tóm tắt', 'Nội dung', 'Ảnh', 'Mã SP', 'Ẩn']);
+    sh.setFrozenRows(1);
+    return { tin: [] };
+  }
+  var tin = docBang('TinTuc').filter(function (r) { return String(r['Tiêu đề']).trim() && !co(r['Ẩn']); }).map(function (r) {
+    var ngay = r['Ngày'] instanceof Date ? Utilities.formatDate(r['Ngày'], 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy') : String(r['Ngày'] || '');
+    return {
+      ngay: ngay, loai: String(r['Loại'] || 'Tin tức'), tieuDe: String(r['Tiêu đề']), tomTat: String(r['Tóm tắt'] || ''),
+      noiDung: String(r['Nội dung'] || '').split(/\n+/).filter(String), anhDrive: idDrive(r['Ảnh'] || ''), ma: String(r['Mã SP'] || '').trim()
+    };
+  });
+  return { tin: tin.reverse().slice(0, 30) };
+}
 /* ---------- Khách để lại số nhận báo giá (trang YeuCau, tự tạo nếu chưa có) ---------- */
 function ghiYeuCau(d) {
   var ten = String(d.ten || '').trim().slice(0, 80);

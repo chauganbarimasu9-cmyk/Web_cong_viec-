@@ -50,3 +50,14 @@ Catalogue và app có ô "Nhận báo giá miễn phí". Khách điền tên, s�
 3. Lần đầu có khách gửi, Sheets tự tạo trang **YeuCau** (Thời gian, Tên, SĐT, Cần tư vấn, Nguồn, Trạng thái) và gửi email tới địa chỉ ở `EMAIL_BAO_DON`.
 
 Chưa làm 2 bước trên thì ô vẫn chạy được: app chép nội dung và mở Zalo để khách gửi trực tiếp.
+
+## Tin tức & khuyến mãi (thêm 12/2026)
+
+Sau khi dán Code.gs mới và triển khai **Phiên bản mới**, lần đầu có người mở web, Sheets tự tạo trang **TinTuc** với các cột:
+Ngày · Loại (Khuyến mãi / Tin tức) · Tiêu đề · Tóm tắt · Nội dung · Ảnh (link ảnh Google Drive, chia sẻ "Bất kỳ ai có đường liên kết") · Mã SP · Ẩn.
+
+- Thêm bài: thêm 1 dòng mới ở cuối. Bài mới nhất (dòng dưới cùng) hiện đầu tiên.
+- Nội dung nhiều đoạn: xuống dòng trong ô bằng Ctrl+Enter.
+- Mã SP: ghi mã sản phẩm (ví dụ BK990) để bài có nút "Xem sản phẩm".
+- Ẩn bài: ghi x vào cột Ẩn.
+- Khi trang TinTuc chưa có bài nào, web hiện các bài mặc định có sẵn.

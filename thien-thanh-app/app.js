@@ -127,10 +127,11 @@ function veNhom(){
   }).join("");
 }
 function veDs(){
-  var q=boDau($("tim").value.trim()), chiCon=$("chi-con-hang").checked, xep=$("sap-xep").value, kg=$("khoang-gia").value;
+  var q=boDau($("tim").value.trim()), chiCon=$("chi-con-hang").checked, xep=$("sap-xep").value, kg=$("khoang-gia").value, ki=$("kieu-loc").value;
   var ds=sp.filter(function(p){
     if(dangNhom && p.nhom!==dangNhom) return false;
     if(chiCon){var t=tinhTrang(p); if(t&&t.k==="het") return false;}
+    if(ki){ var kl=(window.KIEU_LOC||[]).filter(function(x){return x.ma===ki;})[0]; if(kl && !kl.hop(p)) return false; }
     if(kg){ var g=giaBan(p), b=kg.split("-"); if(!g || g<+b[0] || (b[1] && g>=+b[1])) return false; }
     return !q || boDau(p.ma+" "+p.ten+" "+p.mota).indexOf(q)>=0;
   });
@@ -216,6 +217,26 @@ window.guiYeuCau = function(){
     $("yc-nd").value="";
   }).catch(quaZalo);
 };
+
+/* ---------- Tin tức & khuyến mãi ---------- */
+var tinDs = window.TIN_TUC || [];
+function anhTin(t){ return t.anhDrive ? anhDrive(t.anhDrive) : (t.anh ? (CH.THU_MUC_ANH||"")+t.anh+".jpg" : ""); }
+function dauTin(t){ var a=anhTin(t), km=/khuy/i.test(t.loai||"");
+  return '<div class="tin-anh">'+(a?'<img loading="lazy" alt="" src="'+esc(a)+'"'+(t.anh&&!t.anhDrive?' onerror="anhLoi(this,\''+esc(t.anh)+'\')"':'')+'>':'<div class="chu-to">'+esc(t.tieuDe)+'</div>')+
+    '<span class="tin-loai'+(km?' km':'')+'">'+esc(t.loai||"Tin tức")+'</span></div>'; }
+function veTin(){
+  $("muc-tin").classList.toggle("an", !tinDs.length);
+  $("ds-tin").innerHTML = tinDs.map(function(t,i){ return '<div class="tin" onclick="xemTin('+i+')">'+dauTin(t)+'<div class="tin-noi"><small>'+esc(t.ngay)+'</small><b>'+esc(t.tieuDe)+'</b><span>'+esc(t.tomTat)+'</span></div></div>'; }).join("");
+}
+window.xemTin = function(i){
+  var t=tinDs[i]; if(!t) return; var p=t.ma&&timSp(t.ma);
+  $("chi-tiet").innerHTML = dauTin(t)+'<div class="tam-noi"><small class="ghi">'+esc(t.ngay)+'</small><h3 style="margin:4px 0 8px">'+esc(t.tieuDe)+'</h3>'+
+    (t.noiDung||[]).map(function(d){return '<p style="margin:0 0 8px;font-size:14.5px">'+esc(d)+'</p>';}).join("")+
+    '<div class="tam-nut">'+(p?'<button class="nut nut-xanh" onclick="xem(\''+esc(p.ma)+'\')">Xem sản phẩm '+esc(p.ma)+'</button>':'')+
+    '<button class="nut nut-zalo" onclick="moZalo(\'\')">Hỏi qua Zalo</button></div></div>';
+  $("lop").classList.add("mo");
+};
+function taiTin(){ if(THU) return; api({a:"tin"}).then(function(j){ if(j.tin && j.tin.length){ tinDs=j.tin; veTin(); } }).catch(function(){}); }
 
 /* ---------- Combo giá tốt ---------- */
 function veCombo(){
@@ -495,6 +516,7 @@ $("tim").addEventListener("input",function(){ if($("tab-sp").classList.contains(
 $("chi-con-hang").addEventListener("change",veDs);
 $("sap-xep").addEventListener("change",veDs);
 $("khoang-gia").addEventListener("change",veDs);
+$("kieu-loc").addEventListener("change",veDs);
 
 var tb; function bao(s){ var e=$("bao"); e.textContent=s; e.classList.add("hien"); clearTimeout(tb); tb=setTimeout(function(){e.classList.remove("hien");},2600); }
 window.bao=bao;
@@ -505,6 +527,7 @@ window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); h
 $("nut-cai").addEventListener("click",function(){ if(hoiCai){ hoiCai.prompt(); hoiCai=null; $("nut-cai").classList.add("an"); } });
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 
-khoiTaoTrangChu(); taiDuLieu(); veLai(); veDon();
+(window.KIEU_LOC||[]).forEach(function(k){ var o=document.createElement("option"); o.value=k.ma; o.textContent=k.ten; $("kieu-loc").appendChild(o); });
+khoiTaoTrangChu(); veTin(); taiTin(); taiDuLieu(); veLai(); veDon();
 var m=location.hash.match(/^#xem=(.+)$/); if(m) xem(decodeURIComponent(m[1]));
 })();
