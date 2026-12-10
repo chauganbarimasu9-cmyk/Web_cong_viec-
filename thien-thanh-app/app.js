@@ -1,4 +1,4 @@
-/* App đặt hàng Thiên Thanh – chạy trên trình duyệt, cài ra màn hình điện thoại (PWA).
+/* App đặt hàng Tín Thuận Phát (mẫu từ Thiên Thanh) – chạy trên trình duyệt, cài ra màn hình điện thoại (PWA).
    Dữ liệu gốc: SAN_PHAM, NHOM trong ../thien-thanh/san-pham.js (dùng chung với catalogue).
    Khi có CAU_HINH.API_URL: giá lẻ, tồn kho, sản phẩm mới lấy từ Google Sheets (apps-script/Code.gs).
    Giá đại lý + số tồn chỉ trả về sau khi đại lý đăng nhập (không nằm trong mã nguồn trang). */
@@ -193,7 +193,9 @@ window.moZalo=function(txt){
   var so=soDt(soZalo());
   if(!so){ bao("Chưa cài số Zalo nhận đơn."); return; }
   var mo=function(){ window.location.href="https://zalo.me/"+so; };
-  if(txt) chep(txt).then(function(){ bao("Đã chép nội dung. Mở Zalo xong, dán vào ô chat rồi gửi."); setTimeout(mo,900); });
+  if(txt) chep(txt).then(function(ok){
+    if(ok===false){ bao("Chưa chép được nội dung. Bấm \"Gửi lại Zalo\" ở đơn vừa đặt để chép và mở Zalo."); return; }
+    bao("Đã chép nội dung. Mở Zalo xong, dán vào ô chat rồi gửi."); setTimeout(mo,900); });
   else mo();
 };
 window.hoiZalo=function(ma){ moZalo("Cho mình hỏi mẫu "+ma+" ("+(timSp(ma).ten||"")+") còn hàng không ạ?"); };
@@ -214,7 +216,7 @@ window.anhGuiKhach=function(ma){
     x.fillStyle="#cfe0f5"; x.font=Math.round(f*0.62)+"px Arial"; x.textAlign="right";
     x.fillText("Tín Thuận Phát · Uy Tín – Hòa Thuận – Phát Triển", W-f*0.8, H+f*2.7);
     c.toBlob(function(b){
-      var file=new File([b],"ThienThanh-"+p.ma+".jpg",{type:"image/jpeg"});
+      var file=new File([b],"TTP-"+p.ma+".jpg",{type:"image/jpeg"});
       if(navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],title:p.ma}).catch(function(){});
       else { var l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download=file.name; l.click(); bao("Đã lưu ảnh, gửi qua Zalo cho khách."); }
     },"image/jpeg",0.9);
@@ -263,7 +265,9 @@ window.datHang=function(){
                   : api({a:"don", token:phien&&phien.token, kh:kh, dong:gio});
   bao("Đang gửi đơn…");
   guiDi.then(function(kq){
-    var d={ma:kq.maDon, luc:Date.now(), loai:laDL()?"Đại lý":"Khách lẻ", kh:kh, dong:kq.dong||dong, tong:kq.tong, tt:"Đã gửi"};
+    var dongDon=(kq.dong||dong).map(function(r,i){ var dd=dong[i]||{}; return {ma:r.ma, ten:r.ten||dd.ten||"", sl:r.sl, gia:r.gia||dd.gia||null}; });
+    var tongDon=dongDon.reduce(function(s,r){return s+(r.gia?r.gia*r.sl:0);},0);
+    var d={ma:kq.maDon, luc:Date.now(), loai:laDL()?"Đại lý":"Khách lẻ", kh:kh, dong:dongDon, tong:tongDon, tt:"Đã gửi"};
     donLuu.unshift(d); donLuu=donLuu.slice(0,50); LS.ghi("don",donLuu);
     gio=[]; luuGio(); $("kh-ghi").value="";
     veDon(); moTab("don");
