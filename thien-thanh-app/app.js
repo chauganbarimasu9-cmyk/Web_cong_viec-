@@ -257,6 +257,59 @@ window.themM2=function(ma){
   luuGio(); bao("Đã thêm "+n+" viên "+ma+" vào giỏ");
 };
 
+/* ---------- Phối bộ phòng tắm: chọn mỗi loại 1 mẫu, xem chung, cộng tổng ---------- */
+var O_PHOI = [
+  {k:"bc",  ten:"Bồn cầu",  nhom:["1K","2K","XOM"], batBuoc:true},
+  {k:"lvb", ten:"Lavabo",   nhom:["LVB"]},
+  {k:"tieu",ten:"Bồn tiểu nam", nhom:["TIEU"]},
+  {k:"gach",ten:"Gạch trang trí (bông gió, kính sáng)", nhom:["BONG","GKS"], m2:true}
+];
+var phoi = LS.doc("phoi", {});   // {bc:"CK30", lvb:"LD01", gach:"BM005", m2:4}
+function slPhoi(o,p){ return o.m2 ? (p.vienM2 && phoi.m2>0 ? Math.ceil(phoi.m2*p.vienM2*1.05) : 0) : 1; }
+function dongPhoi(){
+  return O_PHOI.map(function(o){ var p=phoi[o.k]&&timSp(phoi[o.k]); if(!p) return null; var sl=slPhoi(o,p); return sl?{o:o,p:p,sl:sl}:null; }).filter(Boolean);
+}
+window.moPhoi=function(){
+  dangXem=null;
+  var dong=dongPhoi(), tong=dong.reduce(function(s,d){return s+(giaBan(d.p)||0)*d.sl;},0), thieuGia=dong.some(function(d){return !giaBan(d.p);});
+  var h='<div class="tam-noi"><h3>Phối bộ phòng tắm</h3><p class="ghi" style="margin-top:4px">Chọn mỗi loại một mẫu, app ghép lại và cộng tổng tiền. Bấm lại mẫu đã chọn để bỏ.</p>'+
+    '<div class="phoi-xem">'+(dong.length?dong.map(function(d){return '<div>'+imgTag(d.p,0)+'<span>'+esc(d.p.ma)+'</span></div>';}).join(""):'<p class="ghi">Chưa chọn mẫu nào.</p>')+'</div>';
+  O_PHOI.forEach(function(o){
+    var ds=sp.filter(function(p){return o.nhom.indexOf(p.nhom)>=0;});
+    h+='<div class="phoi-o"><b>'+esc(o.ten)+'</b>'+(o.m2?' <span class="ghi">· <input class="o-nho" style="width:70px" type="number" min="0" step="0.5" value="'+(phoi.m2||"")+'" placeholder="m²" onchange="phoiM2(this.value)"> m²</span>':'')+
+      '<div class="phoi-hang">'+ds.map(function(p){var c=phoi[o.k]===p.ma;
+        return '<button class="phoi-mau'+(c?' chon':'')+'" onclick="chonPhoi(\''+o.k+'\',\''+esc(p.ma)+'\')">'+imgTag(p,0)+'<b>'+esc(p.ma)+'</b><small>'+(giaBan(p)?tien(giaBan(p)):"Liên hệ")+'</small></button>';}).join("")+'</div></div>';
+  });
+  h+='<div class="gia-bang">'+dong.map(function(d){return '<div><span>'+esc(d.p.ma)+' '+esc(d.p.ten)+' × '+d.sl+'</span><b>'+(giaBan(d.p)?tien(giaBan(d.p)*d.sl):"Liên hệ")+'</b></div>';}).join("")+
+    '<div class="dl"><span>Tổng cả bộ</span><b>'+tien(tong)+(thieuGia?" + mẫu liên hệ":"")+'</b></div></div>'+
+    (phoi.gach&&!(phoi.m2>0)?'<p class="ghi">Nhập số m² gạch trang trí để tính số viên.</p>':'')+
+    '<div class="tam-nut"><button class="nut nut-xanh" '+(dong.length?'':'disabled')+' onclick="themBoPhoi()">+ Thêm cả bộ vào giỏ</button>'+
+    '<button class="nut nut-trang" '+(dong.length?'':'disabled')+' onclick="chepBoPhoi()">Chép báo giá bộ</button></div></div>';
+  $("chi-tiet").innerHTML=h; $("lop").classList.add("mo");
+};
+window.chonPhoi=function(k,ma){ phoi[k] = phoi[k]===ma ? null : ma; LS.ghi("phoi",phoi); var y=document.querySelector(".tam").scrollTop; moPhoi(); document.querySelector(".tam").scrollTop=y; };
+window.phoiM2=function(v){ phoi.m2=parseFloat(String(v).replace(",","."))||0; LS.ghi("phoi",phoi); var y=document.querySelector(".tam").scrollTop; moPhoi(); document.querySelector(".tam").scrollTop=y; };
+window.themBoPhoi=function(){
+  dongPhoi().forEach(function(d){ var g=gio.filter(function(x){return x.ma===d.p.ma;})[0]; if(g) g.sl+=d.sl; else gio.push({ma:d.p.ma,sl:d.sl}); });
+  luuGio(); dongChiTiet(); moTab("gio"); bao("Đã thêm cả bộ vào giỏ");
+};
+window.chepBoPhoi=function(){
+  var dong=dongPhoi(), tong=dong.reduce(function(s,d){return s+(giaBan(d.p)||0)*d.sl;},0);
+  chep("Tín Thuận Phát – Bộ phòng tắm\n"+dong.map(function(d,i){return (i+1)+". "+d.p.ma+" "+d.p.ten+" × "+d.sl+": "+(giaBan(d.p)?tien(giaBan(d.p)*d.sl):"Liên hệ");}).join("\n")+"\nTổng: "+tien(tong)+"\nHotline/Zalo: "+(zalo.hotline||zalo.khach))
+    .then(function(){bao("Đã chép báo giá bộ, dán vào Zalo để gửi.");});
+};
+
+/* ---------- Báo giá PDF: lưu ảnh chụp giỏ rồi mở trang in ---------- */
+window.moBaoGia=function(){
+  if(!gio.length){ bao("Giỏ hàng trống."); return; }
+  var kh={ten:$("kh-ten").value.trim(), sdt:$("kh-sdt").value.trim(), dc:$("kh-dc").value.trim(), ghi:$("kh-ghi").value.trim()};
+  var dong=gio.map(function(g){var p=timSp(g.ma)||{ma:g.ma,ten:"",anh:[]};
+    return {ma:p.ma, ten:p.ten||"", sl:g.sl, gia:giaBan(p)||null, giaPhu:p.giaPhu||"", kt:p.kt||"", anh:p.anh&&p.anh[0]?anhUrl(p.anh[0]):""};});
+  LS.ghi("baogia",{kh:kh, dong:dong, tong:tongGio(), loai:laDL()?"Đại lý "+(phien.ten||""):"Khách lẻ", luc:Date.now(),
+    lienHe:{hotline:zalo.hotline||zalo.khach, zalo:zalo.khach}});
+  window.open("bao-gia.html","_blank");
+};
+
 /* ---------- Giỏ hàng ---------- */
 function luuGio(){ LS.ghi("gio",gio); veGio(); }
 window.themGio=function(ma){
