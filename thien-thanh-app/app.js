@@ -1,4 +1,4 @@
-/* App đặt hàng Thiên Thanh – chạy trên trình duyệt, cài ra màn hình điện thoại (PWA).
+/* App đặt hàng Tín Thuận Phát (mẫu từ Thiên Thanh) – chạy trên trình duyệt, cài ra màn hình điện thoại (PWA).
    Dữ liệu gốc: SAN_PHAM, NHOM trong ../thien-thanh/san-pham.js (dùng chung với catalogue).
    Khi có CAU_HINH.API_URL: giá lẻ, tồn kho, sản phẩm mới lấy từ Google Sheets (apps-script/Code.gs).
    Giá đại lý + số tồn chỉ trả về sau khi đại lý đăng nhập (không nằm trong mã nguồn trang). */
@@ -16,7 +16,8 @@ var LS = {
 var nhom = (window.NHOM||[]).slice();
 var sp = (window.SAN_PHAM||[]).map(function(p){
   return {ma:p.ma, ten:p.ten, nhom:p.nhom, gia:p.gia, giaPhu:p.giaPhu||"", mota:p.mota||"", kt:p.kt||"",
-          anh:(p.anh||[]).map(function(a){return {id:a[0], nhan:a[1]};}), tinh:null, ton:null, giaDl:null};
+          anh:(p.anh||[]).map(function(a){return {id:a[0], nhan:a[1]};}), tinh:null, ton:null, giaDl:null,
+          vienM2:p.vienM2||0, moi:!!p.moi, giaGoc:p.giaGoc||null};
 });
 var phien = LS.doc("phien", null);     // {ten, token, het}
 if(phien && phien.het && phien.het < Date.now()) phien = null;
@@ -100,12 +101,17 @@ function duLieuThu(){
 /* ---------- Vẽ giao diện ---------- */
 function theSp(p){
   var tt = tinhTrang(p), g = giaBan(p);
-  var gHtml = g ? '<div class="gia">'+tien(g)+'</div>'+(laDL()&&p.giaDl&&p.gia?'<div class="gia-cu">Lẻ '+tien(p.gia)+'</div>':'')
+  var gHtml = g ? '<div class="gia">'+tien(g)+'</div>'+(laDL()&&p.giaDl&&p.gia?'<div class="gia-cu">Lẻ '+tien(p.gia)+'</div>':(!laDL()&&p.giaGoc&&p.giaGoc>g?'<div class="gia-cu">'+tien(p.giaGoc)+'</div>':''))
                 : '<div class="gia lh">Liên hệ</div>';
   return '<div class="the"><div class="the-anh" onclick="xem(\''+esc(p.ma)+'\')">'+imgTag(p,0)+
-    (tt?'<span class="ton '+(tt.k==="con"?"":tt.k)+'">'+esc(tt.chu)+'</span>':'')+'</div>'+
+    (tt?'<span class="ton '+(tt.k==="con"?"":tt.k)+'">'+esc(tt.chu)+'</span>':'')+nhanThe(p)+'</div>'+
     '<div class="the-noi"><div class="ma" onclick="xem(\''+esc(p.ma)+'\')">'+esc(p.ma)+'</div><div class="ten">'+esc(p.ten)+'</div>'+gHtml+
     '<button class="them" '+(tt&&tt.k==="het"?"disabled":"")+' onclick="themGio(\''+esc(p.ma)+'\')">'+(tt&&tt.k==="het"?"Hết hàng":"+ Thêm vào giỏ")+'</button></div></div>';
+}
+function nhanThe(p){
+  if(p.nhom==="SALE") return '<span class="nhan-the sale">SALE</span>';
+  if(p.moi) return '<span class="nhan-the moi">MỚI</span>';
+  return '';
 }
 function veNhom(){
   var h='<button class="tab'+(dangNhom?"":" chon")+'" onclick="chonNhom(\'\')">Tất cả</button>';
@@ -133,6 +139,14 @@ function veTrangChu(){
   $("muc-gan-day").classList.toggle("an", !gd.length);
   $("gan-day").innerHTML = gd.map(theSp).join("");
   $("noi-bat").innerHTML = sp.filter(function(p){return giaBan(p);}).slice(0,10).map(theSp).join("");
+  var moi = sp.filter(function(p){return p.moi;}).slice(0,12), sale = sp.filter(function(p){return p.nhom==="SALE";});
+  $("muc-moi").classList.toggle("an", !moi.length); $("moi-ve").innerHTML = moi.map(theSp).join("");
+  $("muc-sale").classList.toggle("an", !sale.length); $("hang-sale").innerHTML = sale.map(theSp).join("");
+  var ct = window.CONG_TRINH || [];
+  $("muc-ct").classList.toggle("an", !ct.length);
+  $("cong-trinh").innerHTML = ct.map(function(c){ var a=(c.anh||[])[0];
+    return '<div class="the ct">'+(a?'<img loading="lazy" src="../thien-thanh/img/cong-trinh/'+esc(a)+'.jpg" alt="'+esc(c.ten)+'">':'')+
+      '<div class="the-noi"><b>'+esc(c.ten)+'</b><div class="ten">'+esc(c.diaChi||"")+(c.mau?'<br>Mẫu: '+esc(c.mau):'')+'</div></div></div>'; }).join("");
   var so = zalo.hotline || zalo.khach;
   $("lh-so").textContent = so ? "Tín Thuận Phát · "+so : "Tín Thuận Phát";
   $("lk-goi").href = so ? "tel:"+soDt(so) : "#";
@@ -165,6 +179,9 @@ window.xem = function(ma, giuNguyen){
   $("chi-tiet").innerHTML='<div class="truot" id="truot">'+anh+'</div>'+(p.anh.length>1?'<div class="cham">Vuốt ngang để xem '+p.anh.length+' ảnh</div>':'')+
     '<div class="tam-noi"><h3>'+esc(p.ma)+' <small style="color:var(--chu);font-size:16px">'+esc(p.ten)+'</small></h3>'+
     '<div class="ghi" style="margin:2px 0 0">'+esc(nhomTen)+'</div>'+gia+ton+
+    (p.vienM2?'<div class="m2"><b>Tính theo m²</b><div class="m2-hang"><input class="o" id="m2-so" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Số m²" oninput="tinhM2(\''+esc(p.ma)+'\')"><span>m²</span></div>'+
+      '<div class="ghi" id="m2-kq">Khoảng '+p.vienM2+' viên / m²'+(giaBan(p)?' · ≈ '+tien(giaBan(p)*p.vienM2)+' / m²':'')+'. Nên mua dư 3–5% để bù hao hụt.</div>'+
+      '<button class="nut nut-trang nut-rong an" id="m2-them" onclick="themM2(\''+esc(p.ma)+'\')"></button></div>':'')+
     (p.mota?'<p style="margin:8px 0;font-size:14px">'+esc(p.mota)+'</p>':'')+(p.kt?'<div style="font-size:14px"><b>Kích thước:</b> '+esc(p.kt)+'</div>':'')+
     '<div class="tam-nut">'+
       '<button class="nut nut-xanh" '+(tt&&tt.k==="het"?"disabled":"")+' onclick="themGio(\''+esc(p.ma)+'\')">+ Thêm vào giỏ</button>'+
@@ -193,7 +210,9 @@ window.moZalo=function(txt){
   var so=soDt(soZalo());
   if(!so){ bao("Chưa cài số Zalo nhận đơn."); return; }
   var mo=function(){ window.location.href="https://zalo.me/"+so; };
-  if(txt) chep(txt).then(function(){ bao("Đã chép nội dung. Mở Zalo xong, dán vào ô chat rồi gửi."); setTimeout(mo,900); });
+  if(txt) chep(txt).then(function(ok){
+    if(ok===false){ bao("Chưa chép được nội dung. Bấm \"Gửi lại Zalo\" ở đơn vừa đặt để chép và mở Zalo."); return; }
+    bao("Đã chép nội dung. Mở Zalo xong, dán vào ô chat rồi gửi."); setTimeout(mo,900); });
   else mo();
 };
 window.hoiZalo=function(ma){ moZalo("Cho mình hỏi mẫu "+ma+" ("+(timSp(ma).ten||"")+") còn hàng không ạ?"); };
@@ -214,13 +233,28 @@ window.anhGuiKhach=function(ma){
     x.fillStyle="#cfe0f5"; x.font=Math.round(f*0.62)+"px Arial"; x.textAlign="right";
     x.fillText("Tín Thuận Phát · Uy Tín – Hòa Thuận – Phát Triển", W-f*0.8, H+f*2.7);
     c.toBlob(function(b){
-      var file=new File([b],"ThienThanh-"+p.ma+".jpg",{type:"image/jpeg"});
+      var file=new File([b],"TTP-"+p.ma+".jpg",{type:"image/jpeg"});
       if(navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file],title:p.ma}).catch(function(){});
       else { var l=document.createElement("a"); l.href=URL.createObjectURL(b); l.download=file.name; l.click(); bao("Đã lưu ảnh, gửi qua Zalo cho khách."); }
     },"image/jpeg",0.9);
   };
   img.onerror=function(){ if(!img.dataset.d){img.dataset.d=1; img.src=anhDrive(a.id);} else bao("Không tải được ảnh."); };
   img.src=anhUrl(a);
+};
+
+/* Gạch tính theo m²: đổi ra số viên, cộng 5% hao hụt, làm tròn lên */
+function vienTuM2(p){ var m=parseFloat(String($("m2-so").value).replace(",",".")); return m>0 ? Math.ceil(m*p.vienM2*1.05) : 0; }
+window.tinhM2=function(ma){
+  var p=timSp(ma), n=vienTuM2(p), g=giaBan(p), b=$("m2-them");
+  if(!n){ b.classList.add("an"); return; }
+  $("m2-kq").innerHTML = "Cần khoảng <b>"+n+" viên</b> (đã cộng 5% hao hụt)"+(g?" · ≈ <b>"+tien(n*g)+"</b>":"");
+  b.textContent="+ Thêm "+n+" viên vào giỏ"; b.classList.remove("an");
+};
+window.themM2=function(ma){
+  var n=vienTuM2(timSp(ma)); if(!n) return;
+  var d=gio.filter(function(g){return g.ma===ma;})[0];
+  if(d) d.sl+=n; else gio.push({ma:ma,sl:n});
+  luuGio(); bao("Đã thêm "+n+" viên "+ma+" vào giỏ");
 };
 
 /* ---------- Giỏ hàng ---------- */
@@ -263,7 +297,9 @@ window.datHang=function(){
                   : api({a:"don", token:phien&&phien.token, kh:kh, dong:gio});
   bao("Đang gửi đơn…");
   guiDi.then(function(kq){
-    var d={ma:kq.maDon, luc:Date.now(), loai:laDL()?"Đại lý":"Khách lẻ", kh:kh, dong:kq.dong||dong, tong:kq.tong, tt:"Đã gửi"};
+    var dongDon=(kq.dong||dong).map(function(r,i){ var dd=dong[i]||{}; return {ma:r.ma, ten:r.ten||dd.ten||"", sl:r.sl, gia:r.gia||dd.gia||null}; });
+    var tongDon=dongDon.reduce(function(s,r){return s+(r.gia?r.gia*r.sl:0);},0);
+    var d={ma:kq.maDon, luc:Date.now(), loai:laDL()?"Đại lý":"Khách lẻ", kh:kh, dong:dongDon, tong:tongDon, tt:"Đã gửi"};
     donLuu.unshift(d); donLuu=donLuu.slice(0,50); LS.ghi("don",donLuu);
     gio=[]; luuGio(); $("kh-ghi").value="";
     veDon(); moTab("don");

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b4f9c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="1796831412069_image.png">
-<link rel="apple-touch-icon" href="1796831412069_image.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tín Thuận Phát">
 <style>
@@ -117,6 +117,12 @@ label{display:block;font-size:13px;font-weight:600;color:var(--xanh-dam);margin:
 .tam-nut .nut{padding:11px 8px;font-size:14px;text-decoration:none;text-align:center}
 .ton-hop{padding:9px 12px;border-radius:10px;font-size:14px;margin:6px 0;background:#ecfdf3;color:#166534}
 .ton-hop.it{background:#fff7e6;color:#8a5300}.ton-hop.het{background:#f1f1f1;color:#555}
+.nhan-the{position:absolute;right:6px;top:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:12px;color:#fff;background:var(--xanh-sang)}
+.nhan-the.sale{background:var(--gia)}
+.m2{border:1px dashed var(--xanh-sang);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--xanh-nhat)}
+.m2-hang{display:flex;gap:8px;align-items:center;margin-top:6px}.m2-hang .o{max-width:140px;background:#fff}
+.m2 .nut{margin-top:8px;padding:10px}
+.the.ct img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .bao{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#1b2a3a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 .bao.hien{opacity:1}
 @media (min-width:700px){.lop{align-items:center}.tam{border-radius:18px}.truot img{aspect-ratio:4/3}}
@@ -143,8 +149,11 @@ label{display:block;font-size:13px;font-weight:600;color:var(--xanh-dam);margin:
     <div class="lh-nut"><button class="nut nut-zalo" onclick="moZalo('')">Zalo</button><a class="nut nut-do" id="lk-goi">Gọi</a></div></div>
   <div class="khung" id="khung-goi-dn"><button class="nut nut-trang nut-rong" onclick="moTab('tk')">Đại lý TTP đăng nhập để xem giá đại lý và tồn kho</button></div>
   <h2 class="muc">Nhóm hàng</h2><div class="o-nhom" id="o-nhom"></div>
+  <h2 class="muc an" id="muc-moi">Hàng mới về</h2><div class="hang-ngang" id="moi-ve"></div>
+  <h2 class="muc an" id="muc-sale">Sale – Thanh lý</h2><div class="hang-ngang" id="hang-sale"></div>
   <h2 class="muc an" id="muc-gan-day">Xem gần đây</h2><div class="hang-ngang" id="gan-day"></div>
   <h2 class="muc">Sản phẩm có giá</h2><div class="hang-ngang" id="noi-bat"></div>
+  <h2 class="muc an" id="muc-ct">Công trình đã làm</h2><div class="hang-ngang" id="cong-trinh"></div>
 </main></section>
 
 <!-- Sản phẩm -->
