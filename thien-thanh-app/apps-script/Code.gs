@@ -8,7 +8,7 @@
  *  Nhom     : Mã nhóm | Tên nhóm
  *  TaiKhoan : Tên đăng nhập | Mật khẩu | Tên hiển thị | Hoạt động
  *  DonHang  : app tự ghi; chị sửa cột "Trạng thái" thì đại lý thấy trong mục Đơn hàng
- *  CaiDat   : Khóa | Giá trị  (ZALO_KHACH, ZALO_DAILY, HOTLINE, NGUONG_SAP_HET)
+ *  CaiDat   : Khóa | Giá trị  (ZALO_KHACH, ZALO_DAILY, HOTLINE, NGUONG_SAP_HET, EMAIL_BAO_DON)
  *
  * Khách lẻ chỉ nhận: giá lẻ + Còn hàng / Sắp hết / Hết hàng.
  * Giá đại lý và số tồn chỉ trả về khi có mã đăng nhập hợp lệ.
@@ -156,8 +156,25 @@ function ghiDon(d) {
       tong, kh.ghi || '', 'Mới'
     ]);
   } finally { khoa.releaseLock(); }
+  baoDonMoi(maDon, dl, kh, dong, tong);
   return { maDon: maDon, tong: tong, dong: dong };
 }
+/* Gửi email báo đơn mới tới địa chỉ ở CaiDat > EMAIL_BAO_DON (nhiều email cách nhau dấu phẩy).
+   Ô trống thì không gửi. Lỗi gửi mail không làm hỏng đơn. */
+function baoDonMoi(maDon, dl, kh, dong, tong) {
+  try {
+    var den = String(caiDat().EMAIL_BAO_DON || '').trim();
+    if (!den) return;
+    var tien = function (n) { return Number(n).toLocaleString('vi-VN') + ' đ'; };
+    var nd = 'Mã đơn: ' + maDon + '\nLoại: ' + (dl ? 'Đại lý (' + dl.ten + ')' : 'Khách lẻ') +
+      '\nNgười nhận: ' + kh.ten + '\nSĐT: ' + kh.sdt + (kh.dc ? '\nĐịa chỉ: ' + kh.dc : '') + '\n----\n' +
+      dong.map(function (r, i) { return (i + 1) + '. ' + r.ma + ' ' + r.ten + ' x ' + r.sl + (r.gia ? ' = ' + tien(r.gia * r.sl) : ' (liên hệ giá)'); }).join('\n') +
+      '\n----\nTạm tính: ' + tien(tong) + (kh.ghi ? '\nGhi chú: ' + kh.ghi : '') +
+      '\n\nMở Google Sheets, trang DonHang để đổi Trạng thái:\n' + SpreadsheetApp.getActive().getUrl();
+    MailApp.sendEmail(den, 'Đơn mới ' + maDon + ' – ' + kh.ten + (tong ? ' – ' + tien(tong) : ''), nd);
+  } catch (e) { console.log('Không gửi được email báo đơn: ' + e); }
+}
+
 function donCuaToi(token) {
   var dl = kiemToken(token);
   if (!dl) return { loi: 'Phiên đăng nhập đã hết, đăng nhập lại giúp em.' };
@@ -188,18 +205,19 @@ function khoiTao() {
     if (dong && dong.length) sh.getRange(2, 1, dong.length, dau.length).setValues(dong);
     return sh;
   }
-  var sp = [["CK30","Slim","1K"],["CK32","Vege","1K"],["CK66","Galaxy","1K"],["CK67","Water","1K"],["CK69","River","1K"],["CK79","Everest","1K"],["CK99","Lux","1K"],["CKA300","","1K"],["CD48","King","2K"],["CD44","Queen","2K"],["CD70","Sand","2K"],["CD07G","Ruby","2K"],["CE01","Era","2K"],["CT04","Xổm + két treo","XOM"],["LD01","Lavabo đặt bàn","LVB",1190000],["LD02","Lavabo đặt bàn","LVB",1230000],["LD03","Lavabo đặt bàn","LVB",1230000],["LD05","Lavabo đặt bàn","LVB",1590000],["LB01","Lavabo âm bàn","LVB"],["LT03","Lavabo treo + chân treo","LVB",590000],["LT04","Lavabo treo tường","LVB"],["LT04-CD","Lavabo LT04 + chân dài","LVB"],["LT04-CT","Lavabo LT04 + chân treo","LVB"],["LV02","Lavabo vuông + chân","LVB"],["UT14","Bồn tiểu nam","TIEU",950000],["UT15","Bồn tiểu nam","TIEU"],["UT01","Bồn tiểu nam","TIEU"]];
+  var sp = [["CK30","Slim","1K"],["CK32","Vege","1K"],["CK66","Galaxy","1K"],["CK67","Water","1K"],["CK69","River","1K"],["CK79","Everest","1K"],["CK99","Lux","1K"],["CKA300","","1K"],["CD48","King","2K"],["CD44","Queen","2K"],["CD70","Sand","2K"],["CD07G","Ruby","2K"],["CE01","Era","2K"],["CT04","Xổm + két treo","XOM"],["LD01","Lavabo đặt bàn","LVB",1230000],["LD02","Lavabo đặt bàn","LVB",1230000],["LD03","Lavabo đặt bàn","LVB",1230000],["LD05","Lavabo đặt bàn","LVB",1590000],["LB01","Lavabo âm bàn","LVB"],["LT03","Lavabo treo + chân treo","LVB",680000],["LT04","Lavabo treo tường","LVB"],["LT04-CD","Lavabo LT04 + chân dài","LVB"],["LT04-CT","Lavabo LT04 + chân treo","LVB"],["LV02","Lavabo vuông + chân","LVB"],["UT14","Bồn tiểu nam","TIEU",1180000],["UT15","Bồn tiểu nam","TIEU"],["UT01","Bồn tiểu nam","TIEU"]];
   var shSp = tao('SanPham', ['Mã', 'Tên', 'Nhóm', 'Giá lẻ', 'Giá đại lý', 'Tồn kho', 'Kèm theo', 'Mô tả', 'Kích thước', 'Ảnh Drive', 'Ẩn'],
     sp.map(function (r) { return [r[0], r[1], r[2], r[3] || '', '', '', '', '', '', '', '']; }));
   shSp.getRange('D:E').setNumberFormat('#,##0');
-  tao('Nhom', ['Mã nhóm', 'Tên nhóm'], [['1K', 'Bồn cầu 1 khối'], ['2K', 'Bồn cầu 2 khối'], ['XOM', 'Bồn cầu xổm & két treo'], ['LVB', 'Lavabo'], ['TIEU', 'Bồn tiểu nam']]);
+  tao('Nhom', ['Mã nhóm', 'Tên nhóm'], [['1K', 'Bồn cầu 1 khối'], ['2K', 'Bồn cầu 2 khối'], ['XOM', 'Bồn cầu xổm & két treo'], ['LVB', 'Lavabo'], ['TIEU', 'Bồn tiểu nam'], ['BONG', 'Gạch bông gió'], ['GKS', 'Gạch kính sáng'], ['SALE', 'Sale – Thanh lý']]);
   tao('TaiKhoan', ['Tên đăng nhập', 'Mật khẩu', 'Tên hiển thị', 'Hoạt động'], [['ttp', 'doi-mat-khau-nay', 'TTP', true]]);
   tao('DonHang', ['Thời gian', 'Mã đơn', 'Loại', 'Tài khoản', 'Người nhận', 'SĐT', 'Địa chỉ', 'Chi tiết', 'Tạm tính', 'Ghi chú', 'Trạng thái']).getRange('I:I').setNumberFormat('#,##0');
   tao('CaiDat', ['Khóa', 'Giá trị', 'Ghi chú'], [
     ['ZALO_KHACH', '', 'Số Zalo nhận đơn khách lẻ'],
     ['ZALO_DAILY', '', 'Số Zalo nhận đơn đại lý (trống = dùng ZALO_KHACH)'],
     ['HOTLINE', '', 'Số gọi điện'],
-    ['NGUONG_SAP_HET', 3, 'Tồn từ 1 đến số này thì khách thấy "Sắp hết"']
+    ['NGUONG_SAP_HET', 3, 'Tồn từ 1 đến số này thì khách thấy "Sắp hết"'],
+    ['EMAIL_BAO_DON', '', 'Email nhận tin báo khi có đơn mới (trống = không gửi)']
   ]);
   var mac = ss.getSheetByName('Sheet1') || ss.getSheetByName('Trang tính1');
   if (mac && ss.getSheets().length > 1 && mac.getLastRow() === 0) ss.deleteSheet(mac);

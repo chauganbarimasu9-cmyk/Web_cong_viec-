@@ -31,3 +31,12 @@ Mỗi đơn đặt trên app tự ghi 1 dòng. Chị sửa cột **Trạng thái
 
 ## Chỉ khi sửa file Code.gs
 Triển khai → Quản lý các bản triển khai → bút chì → Phiên bản: **Phiên bản mới** → Triển khai. (Giữ nguyên URL.)
+
+## Email báo đơn mới (thêm 12/2026)
+
+1. Trang **CaiDat**: thêm 1 dòng, cột Khóa ghi `EMAIL_BAO_DON`, cột Giá trị ghi email nhận tin (nhiều email cách nhau dấu phẩy).
+2. Mở Apps Script, dán lại toàn bộ `Code.gs` mới, bấm **Lưu**.
+3. Chọn hàm **baoDonMoi** rồi bấm **Chạy** một lần để Google hỏi quyền gửi email, bấm Cho phép (chạy thử báo lỗi cũng không sao).
+4. **Triển khai → Quản lý các bản triển khai → bút chì → Phiên bản mới → Triển khai** (giữ nguyên URL).
+
+Từ đó mỗi đơn mới sẽ gửi 1 email có đủ nội dung đơn và link mở Sheets. Xoá ô Giá trị là tắt.

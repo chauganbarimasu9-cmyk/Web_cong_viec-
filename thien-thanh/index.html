@@ -91,6 +91,11 @@ main{max-width:1180px;margin:auto;padding:18px}
 footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 .chan{max-width:1180px;margin:auto;padding:22px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:14px}
 .chan b{color:#fff}
+.qr-chan{display:flex;align-items:center;gap:10px;color:#cfe0f5;text-decoration:none;font-size:13px}
+.qr-chan img{background:#fff;padding:4px;border-radius:8px}
+.nhan-moi{position:absolute;right:8px;top:8px;background:#1f7ae0;color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:20px}
+.nhan-moi.sale{background:#d6262e}
+.gia-goc{font-size:13px;color:#8a97a6;font-weight:600}
 
 /* Nút nổi */
 .noi{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:10px;z-index:10}
@@ -144,6 +149,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     <div class="ck"><span class="bieu-tuong">⌂</span><div><b>Ảnh thật + phối cảnh</b>Xem mẫu trong không gian thực tế</div></div>
   </div>
   <div id="danh-sach"></div>
+  <section id="cong-trinh" class="an"><h2 class="nhom-tieu-de">Công trình đã làm</h2><div class="luoi"></div></section>
   <p class="loai" style="margin-top:22px">Giá bán lẻ theo catalogue cập nhật 04/2026. Giá lavabo chưa gồm vòi nước và mặt đá. Giá có thể thay đổi, vui lòng liên hệ để có giá tốt nhất.</p>
 </main>
 
@@ -151,6 +157,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
   <div class="chan">
     <div><b>TÍN THUẬN PHÁT</b><br>Uy Tín – Hòa Thuận – Phát Triển</div>
     <div class="lk-goi-chan an">Hotline: <b class="so-hl"></b></div>
+    <a class="qr-chan" href="../thien-thanh-app/"><img src="img/qr-app.png" alt="Mã QR mở app đặt hàng" width="96" height="96"><span>Quét để mở<br><b>app đặt hàng</b></span></a>
   </div>
 </footer>
 
@@ -217,10 +224,11 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     var d=document.createElement("article");d.className="the";
     var a=p.anh[0];
     d.innerHTML='<div class="the-anh"><img loading="lazy" alt="'+tieuDe(p)+'" src="'+nguon(a[0])+'" onerror="__dp(this,\''+a[0]+'\')">'+
-      '<span class="nhan-anh">'+a[1]+'</span><span class="so-anh">'+p.anh.length+' ảnh</span></div>'+
+      '<span class="nhan-anh">'+a[1]+'</span><span class="so-anh">'+p.anh.length+' ảnh</span>'+
+      (p.nhom==="SALE"?'<span class="nhan-moi sale">SALE</span>':(p.moi?'<span class="nhan-moi">MỚI</span>':''))+'</div>'+
       '<div class="the-noi"><div class="ma">'+p.ma+(p.ten?' <small>'+p.ten+'</small>':'')+'</div>'+
       '<div class="loai">'+tenNhom(p.nhom)+'</div>'+
-      (p.gia?'<div class="gia">'+tien(p.gia)+'</div>':'<div class="gia lh">Giá: Liên hệ</div>')+
+      (p.gia?'<div class="gia">'+tien(p.gia)+(p.giaGoc&&p.giaGoc>p.gia?' <s class="gia-goc">'+tien(p.giaGoc)+'</s>':'')+'</div>':'<div class="gia lh">Giá: Liên hệ</div>')+
       (p.giaPhu?'<div class="gia-phu">'+p.giaPhu+'</div>':'')+'</div>';
     d.onclick=function(){mo(p);};
     return d;
@@ -249,7 +257,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     document.getElementById("ct-ma").textContent=tieuDe(p);
     document.getElementById("ct-loai").textContent=tenNhom(p.nhom);
     var g=document.getElementById("ct-gia");g.textContent=p.gia?"Giá lẻ: "+tien(p.gia):"Giá: Liên hệ";g.className="gia"+(p.gia?"":" lh");
-    document.getElementById("ct-gia-phu").textContent=p.giaPhu||"";
+    document.getElementById("ct-gia-phu").textContent=(p.giaPhu||"")+(p.vienM2?" · Khoảng "+p.vienM2+" viên/m²"+(p.gia?" ≈ "+tien(p.gia*p.vienM2)+"/m²":""):"");
     document.getElementById("ct-mota").textContent=p.mota||"";
     document.getElementById("ct-kt").innerHTML=p.kt?"<b>Kích thước:</b> "+p.kt:"";
     var h=document.getElementById("hang-nho");h.innerHTML="";
@@ -270,6 +278,12 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
   al.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)dat(vt+(dx<0?1:-1));x0=null;});
 
   ve();
+  // Công trình đã làm
+  var ct=window.CONG_TRINH||[];
+  if(ct.length){var k=document.getElementById("cong-trinh");k.classList.remove("an");
+    k.querySelector(".luoi").innerHTML=ct.map(function(c){var a=(c.anh||[])[0];
+      return '<article class="the">'+(a?'<div class="the-anh"><img loading="lazy" src="img/cong-trinh/'+a+'.jpg" alt="'+c.ten+'"></div>':'')+
+        '<div class="the-noi"><div class="ma">'+c.ten+'</div><div class="loai">'+(c.diaChi||"")+(c.mau?' · Mẫu: '+c.mau:'')+'</div></div></article>';}).join("");}
   var h=decodeURIComponent(location.hash.slice(1));
   if(h)SAN_PHAM.forEach(function(p){if(p.ma===h)mo(p);});
 })();
