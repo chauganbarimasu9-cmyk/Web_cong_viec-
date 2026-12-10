@@ -21,7 +21,7 @@
 | Ảnh Drive | link hoặc ID ảnh trên Drive (ảnh phải chia sẻ "Bất kỳ ai có đường liên kết"), nhiều ảnh cách nhau dấu phẩy |
 | Ẩn | ghi `x` để tạm ẩn mẫu |
 
-- **Thêm mẫu mới:** thêm 1 dòng, điền Mã, Tên, Nhóm (1K, 2K, XOM, LVB, TIEU), giá, ảnh.
+- **Thêm mẫu mới:** thêm 1 dòng, điền Mã, Tên, Nhóm (1K, 2K, XOM, LVB, TIEU, BONG, GKS, SALE), giá, ảnh.
 - Ô Tên, Mô tả, Kích thước, Ảnh để trống thì app dùng thông tin có sẵn trong catalogue.
 - Sửa xong là app tự đổi theo khi mở lại, không cần triển khai lại.
 
