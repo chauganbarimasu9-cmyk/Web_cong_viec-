@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catalogue Tín Thuận Phát – TTB | Chuyên Doanh TBVS</title>
-<meta name="description" content="Catalogue Tín Thuận Phát – Chuyên Doanh TBVS: bồn cầu, lavabo, bồn tiểu, gạch bông gió, gạch kính sáng. Hình ảnh, phối cảnh và giá bán lẻ. Hotline/Zalo 0788 696 819. Số 576 Lê Văn Cử, Phường Cao Lãnh, Đồng Tháp.">
+<title>Catalogue Tín Thuận Phát – TTB | Chuyên Kinh Doanh TBVS</title>
+<meta name="description" content="Catalogue Tín Thuận Phát – Chuyên Kinh Doanh TBVS: bồn cầu, lavabo, bồn tiểu, gạch bông gió, gạch kính sáng. Hình ảnh, phối cảnh và giá bán lẻ. Hotline/Zalo 0788 696 819. Số 576 Lê Văn Cử, Phường Cao Lãnh, Đồng Tháp.">
 <link rel="canonical" href="https://chauganbarimasu9-cmyk.github.io/Web_cong_viec-/thien-thanh/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tín Thuận Phát – Catalogue thiết bị vệ sinh, gạch bông gió">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://chauganbarimasu9-cmyk.github.io/Web_cong_viec-/thien-thanh/">
 <meta property="og:locale" content="vi_VN">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Tín Thuận Phát – Chuyên Doanh TBVS","slogan":"Uy Tín – Hòa Thuận – Phát Triển",
+{"@context":"https://schema.org","@type":"Store","name":"Tín Thuận Phát – Chuyên Kinh Doanh TBVS","slogan":"Uy Tín – Hòa Thuận – Phát Triển",
  "legalName":"Công ty TNHH Thương Mại Dịch Vụ Xây Dựng Tín Thuận Phát","telephone":"+84788696819",
  "address":{"@type":"PostalAddress","streetAddress":"Số 576 Lê Văn Cử","addressLocality":"Phường Cao Lãnh","addressRegion":"Đồng Tháp","addressCountry":"VN"},"url":"https://chauganbarimasu9-cmyk.github.io/Web_cong_viec-/thien-thanh/","image":"https://chauganbarimasu9-cmyk.github.io/Web_cong_viec-/thien-thanh-app/1796831412069_image.png",
  "description":"Thiết bị vệ sinh: bồn cầu, lavabo, bồn tiểu; gạch bông gió, gạch kính sáng."}
@@ -119,6 +119,23 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 .noi .z{background:#0068ff}.noi .g{background:var(--xanh)}
 
 
+/* Lọc giá, sắp xếp */
+.loc-phu{max-width:1180px;margin:auto;padding:0 18px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.loc-phu .tab{padding:5px 12px;font-size:13px}
+.loc-phu select{margin-left:auto;padding:6px 10px;border:1px solid var(--vien);border-radius:20px;font:inherit;font-size:13px;color:var(--xanh-dam);background:#fff}
+/* Combo */
+.cb-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.combo{background:#fff;border:1px solid var(--vien);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.combo:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(6,48,95,.12)}
+.cb-anh{display:flex;align-items:center;gap:8px;padding:12px;background:var(--xanh-nhat)}
+.cb-anh div{flex:1;position:relative;cursor:pointer;border-radius:10px;overflow:hidden}
+.cb-anh img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;transition:transform .4s}
+.cb-anh div:hover img{transform:scale(1.06)}
+.cb-anh span{position:absolute;left:6px;bottom:6px;background:rgba(6,48,95,.85);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
+.cb-anh>b{color:var(--xanh);font-size:22px}
+.cb-chu{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.cb-chu>b{color:var(--xanh-dam);font-size:16px}
+.cb-tk{background:#fde8e8;color:var(--gia);font-size:12px;padding:2px 8px;border-radius:10px;font-weight:700}
 /* Banner trượt */
 .banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:21/8;background:#0d1b2a;margin-bottom:14px}
 .bn-o{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;cursor:pointer}
@@ -200,6 +217,10 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
   .loc-trong::-webkit-scrollbar{display:none}
   .loc-trong .tab{flex:none}
   .loc-trong .tim{order:-1;flex:none;width:140px;min-width:140px}
+  .loc-phu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 12px 8px}
+  .loc-phu::-webkit-scrollbar{display:none}
+  .loc-phu .tab,.loc-phu select{flex:none}
+  .loc-phu select{margin-left:0}
   .banner{aspect-ratio:4/3}.bn-chu b{font-size:19px}.bn-chu span{font-size:13px}
   .bg-form{grid-template-columns:1fr}
   .ban-do{grid-template-columns:1fr}
@@ -227,7 +248,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
   <div class="dau-trong">
     <img class="logo" src="../thien-thanh-app/1796831412069_image.png" alt="Logo TTB">
     <div class="ten-hang">
-      <h1>Chuyên Doanh TBVS</h1>
+      <h1>Chuyên Kinh Doanh TBVS</h1>
       <p class="phu-de">Catalogue sản phẩm · Giá bán lẻ</p>
       <div class="slogan">Uy Tín – Hòa Thuận – Phát Triển</div>
     </div>
@@ -241,8 +262,9 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 
 <nav class="loc">
   <div class="loc-trong" id="tabs">
-    <input class="tim" id="tim" type="search" placeholder="Tìm mã: CK30, LD01…">
+    <input class="tim" id="tim" type="search" placeholder="Tìm mã hoặc tên: CK30, lavabo…">
   </div>
+  <div class="loc-phu" id="loc-gia"><select id="xep" aria-label="Sắp xếp"><option value="">Sắp xếp: mặc định</option><option value="tang">Giá thấp → cao</option><option value="giam">Giá cao → thấp</option></select></div>
 </nav>
 
 <main>
@@ -256,6 +278,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     <div class="noi-bat-dau" id="nb-tabs"><h2 class="nhom-tieu-de" style="margin:0">Nổi bật</h2></div>
     <div class="luoi nb-luoi" id="nb-luoi"></div>
   </section>
+  <section id="combo-khoi" class="an"><h2 class="nhom-tieu-de">Combo giá tốt</h2><div class="cb-luoi" id="cb-luoi"></div></section>
   <div id="danh-sach"></div>
   <section id="cong-trinh" class="an"><h2 class="nhom-tieu-de">Công trình đã làm</h2><div class="luoi"></div></section>
   <section class="khoi bg-khoi cho-hien" id="bao-gia">
@@ -382,17 +405,27 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     d.onclick=function(){mo(p);};
     return d;
   }
+  function boDau(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+  var KG=[["","Mọi mức giá"],["0-1000000","Dưới 1 triệu"],["1000000-3000000","1 – 3 triệu"],["3000000-5000000","3 – 5 triệu"],["5000000-","Trên 5 triệu"]],kg="";
+  var lg=document.getElementById("loc-gia"),xep=document.getElementById("xep");
+  KG.forEach(function(k){var b=document.createElement("button");b.className="tab"+(k[0]===""?" chon":"");b.textContent=k[1];
+    b.onclick=function(){kg=k[0];lg.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("chon",x===b);});ve();};lg.insertBefore(b,xep);});
+  xep.onchange=function(){ve();};
+  function hopGia(p){if(!kg)return true;var b=kg.split("-");return p.gia&&p.gia>=+b[0]&&(!b[1]||p.gia<+b[1]);}
   function ve(){
-    var q=tim.value.trim().toLowerCase(), ds=document.getElementById("danh-sach");ds.innerHTML="";
+    var q=boDau(tim.value.trim()), ds=document.getElementById("danh-sach");ds.innerHTML="";
     NHOM.forEach(function(n){
       if(chon!=="ALL"&&chon!==n.ma)return;
-      var sp=SAN_PHAM.filter(function(p){return p.nhom===n.ma&&(!q||(p.ma+" "+p.ten+" "+p.mota).toLowerCase().indexOf(q)>=0);});
+      var sp=SAN_PHAM.filter(function(p){return p.nhom===n.ma&&hopGia(p)&&(!q||boDau(p.ma+" "+p.ten+" "+p.mota+" "+tenNhom(p.nhom)).indexOf(q)>=0);});
+      if(xep.value)sp=sp.slice().sort(function(a,b){var x=a.gia||(xep.value==="tang"?9e12:-1),y=b.gia||(xep.value==="tang"?9e12:-1);return xep.value==="tang"?x-y:y-x;});
       if(!sp.length)return;
       var h=document.createElement("h2");h.className="nhom-tieu-de";h.textContent=n.ten+" ("+sp.length+")";ds.appendChild(h);
       var g=document.createElement("div");g.className="luoi";sp.forEach(function(p){g.appendChild(the(p));});ds.appendChild(g);
     });
     if(!ds.children.length)ds.innerHTML='<p class="loai">Không tìm thấy mẫu phù hợp.</p>';
-    document.getElementById("noi-bat-khoi").classList.toggle("an", chon!=="ALL"||!!q);
+    var loc=chon!=="ALL"||!!q||!!kg;
+    document.getElementById("noi-bat-khoi").classList.toggle("an", loc);
+    document.getElementById("combo-khoi").classList.toggle("an", loc||!document.getElementById("cb-luoi").children.length);
     ds.querySelectorAll(".the").forEach(function(t,i){t.classList.add("cho-hien");t.style.transitionDelay=(i%4)*70+"ms";});
     if(window.__quan)window.__quan();
   }
@@ -464,6 +497,20 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
     bn.addEventListener("touchstart",function(e){bx=e.touches[0].clientX;},{passive:true});
     bn.addEventListener("touchend",function(e){if(bx===null)return;var dx=e.changedTouches[0].clientX-bx;if(Math.abs(dx)>40){bDat(bv+(dx<0?1:-1));bChay();}bx=null;});}
   else bn.classList.add("an");
+
+  // Combo giá tốt
+  function timMa(m){return SAN_PHAM.filter(function(x){return x.ma===m;})[0];}
+  document.getElementById("cb-luoi").innerHTML=(window.COMBO||[]).map(function(c,i){
+    var ds=c.ma.map(timMa).filter(Boolean);if(ds.length!==c.ma.length)return "";
+    var le=ds.reduce(function(s,p){return s+(p.gia||0);},0),du=ds.every(function(p){return p.gia;});
+    var hoi="Cho mình hỏi giá "+c.ten+" ("+c.ma.join(" + ")+")";
+    return '<article class="combo"><div class="cb-anh">'+ds.map(function(p){var a=p.anh[0][0];
+      return '<div data-ma="'+p.ma+'"><img loading="lazy" alt="'+tieuDe(p)+'" src="'+nguon(a)+'" onerror="__dp(this,\''+a+'\')"><span>'+p.ma+'</span></div>';}).join('<b>+</b>')+'</div>'+
+      '<div class="cb-chu"><b>'+c.ten+'</b>'+(du?'<span class="loai">Mua lẻ: '+(c.giaCombo?'<s>'+tien(le)+'</s>':tien(le))+'</span>':'')+
+      (c.giaCombo?'<div class="gia" style="padding:0">'+tien(c.giaCombo)+' <span class="cb-tk">Tiết kiệm '+tien(le-c.giaCombo)+'</span></div>':'<div class="gia lh" style="padding:0">Giá combo: Liên hệ</div>')+
+      (zl?'<a class="nut nut-zalo" style="justify-content:center;margin-top:6px" target="_blank" rel="noopener" href="https://zalo.me/'+zl+'" data-hoi="'+hoi.replace(/"/g,"")+'">Hỏi giá combo qua Zalo</a>':'')+'</div></article>';}).join("");
+  document.querySelectorAll("#cb-luoi .cb-anh div").forEach(function(d){d.onclick=function(){var p=timMa(d.dataset.ma);if(p)mo(p);};});
+  document.querySelectorAll("#cb-luoi [data-hoi]").forEach(function(a){a.addEventListener("click",function(){try{navigator.clipboard.writeText(a.dataset.hoi).catch(function(){});}catch(e){}});});
 
   // Nổi bật: Mới về / Bán chạy / Sale
   var NB=[["moi","Hàng mới về",function(p){return p.moi;}],["ban","Bán chạy",banChay],["sale","Sale – Thanh lý",function(p){return p.nhom==="SALE"||(p.giaGoc&&p.giaGoc>p.gia);}]]

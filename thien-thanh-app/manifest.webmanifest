@@ -1,7 +1,7 @@
 {
   "name": "Tín Thuận Phát – Đặt hàng",
   "short_name": "Tín Thuận Phát",
-  "description": "Xem hình, giá, tồn kho và đặt hàng tại Tín Thuận Phát – Chuyên Doanh TBVS",
+  "description": "Xem hình, giá, tồn kho và đặt hàng tại Tín Thuận Phát – Chuyên Kinh Doanh TBVS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
