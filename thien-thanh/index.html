@@ -119,6 +119,18 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 .noi .z{background:#0068ff}.noi .g{background:var(--xanh)}
 
 
+.chay{background:linear-gradient(90deg,#06305f,#0b4f9c 50%,#06305f);color:#fff;overflow:hidden;white-space:nowrap;font-size:14.5px;position:relative;border-bottom:2px solid #ffd34d}
+.chay::before,.chay::after{content:"";position:absolute;top:0;bottom:0;width:40px;z-index:1;pointer-events:none}
+.chay::before{left:0;background:linear-gradient(90deg,#06305f,transparent)}.chay::after{right:0;background:linear-gradient(270deg,#06305f,transparent)}
+.chay-trong{display:inline-flex;align-items:center;padding:8px 0;animation:chay 45s linear infinite;will-change:transform}
+.chay:hover .chay-trong{animation-play-state:paused}
+.c-muc{display:inline-flex;align-items:center;gap:8px;padding:0 6px}
+.c-ten{background:linear-gradient(90deg,#ffd34d,#ffb800);color:#3b2a00;padding:2px 10px;border-radius:20px;font-weight:800;letter-spacing:.5px;font-size:13px}
+.c-so{background:#d6262e;color:#fff!important;padding:2px 10px;border-radius:20px;font-weight:800;text-decoration:none;animation:nhapNhay 1.6s ease-in-out infinite}
+.c-sao{color:#ffd34d;padding:0 28px;font-size:13px}
+@keyframes chay{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nhapNhay{0%,100%{box-shadow:0 0 0 0 rgba(255,211,77,.0)}50%{box-shadow:0 0 0 4px rgba(255,211,77,.55)}}
+@media (prefers-reduced-motion:reduce){.chay-trong,.c-so{animation:none!important}}
 /* Lọc giá, sắp xếp */
 .loc-phu{max-width:1180px;margin:auto;padding:0 18px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .loc-phu .tab{padding:5px 12px;font-size:13px}
@@ -244,6 +256,7 @@ footer{background:var(--xanh-dam);color:#cfe0f5;margin-top:34px}
 </head>
 <body>
 
+<div class="chay" role="marquee" aria-label="Thông báo"><div class="chay-trong"><span class="c-muc"><b class="c-ten">TÍN THUẬN PHÁT</b> Gạch bông gió, Thiết bị vệ sinh cao cấp, gạch kính sáng chất lượng. Gọi ngay <a class="c-so" href="tel:0788696819">📞 0788696819</a> để được tư vấn và nhận ưu đãi!</span><span class="c-sao" aria-hidden="true">✦</span><span class="c-muc"><b class="c-ten">TÍN THUẬN PHÁT</b> Gạch bông gió, Thiết bị vệ sinh cao cấp, gạch kính sáng chất lượng. Gọi ngay <a class="c-so" href="tel:0788696819">📞 0788696819</a> để được tư vấn và nhận ưu đãi!</span><span class="c-sao" aria-hidden="true">✦</span></div></div>
 <header class="dau">
   <div class="dau-trong">
     <img class="logo" src="../thien-thanh-app/1796831412069_image.png" alt="Logo TTB">
