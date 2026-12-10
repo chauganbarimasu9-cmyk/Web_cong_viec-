@@ -127,10 +127,11 @@ function veNhom(){
   }).join("");
 }
 function veDs(){
-  var q=boDau($("tim").value.trim()), chiCon=$("chi-con-hang").checked, xep=$("sap-xep").value;
+  var q=boDau($("tim").value.trim()), chiCon=$("chi-con-hang").checked, xep=$("sap-xep").value, kg=$("khoang-gia").value;
   var ds=sp.filter(function(p){
     if(dangNhom && p.nhom!==dangNhom) return false;
     if(chiCon){var t=tinhTrang(p); if(t&&t.k==="het") return false;}
+    if(kg){ var g=giaBan(p), b=kg.split("-"); if(!g || g<+b[0] || (b[1] && g>=+b[1])) return false; }
     return !q || boDau(p.ma+" "+p.ten+" "+p.mota).indexOf(q)>=0;
   });
   if(xep==="tang"||xep==="giam") ds.sort(function(a,b){var x=giaBan(a)||9e12,y=giaBan(b)||9e12; if(xep==="giam"){x=giaBan(a)||-1;y=giaBan(b)||-1;return y-x;} return x-y;});
@@ -169,7 +170,7 @@ function veTaiKhoan(){
   if(laDL() && zalo.daily && zalo.daily!==zalo.khach) dsLh.push("Zalo đơn đại lý: <b>"+esc(zalo.daily)+"</b>");
   $("lien-he").innerHTML = dsLh.join("<br>") || "Chưa có số liên hệ.";
 }
-function veLai(){ veNhom(); veDs(); veTrangChu(); veGio(); veTaiKhoan(); if(dangXem) xem(dangXem,true); }
+function veLai(){ veNhom(); veDs(); veTrangChu(); veCombo(); veGio(); veTaiKhoan(); if(dangXem) xem(dangXem,true); }
 
 /* ---------- Trang chủ: banner, báo giá miễn phí, chính sách, tư vấn, cửa hàng ---------- */
 function khoiTaoTrangChu(){
@@ -214,6 +215,28 @@ window.guiYeuCau = function(){
     tb.textContent="Đã gửi. Tín Thuận Phát sẽ gọi lại cho anh/chị sớm nhất."; nut.disabled=false;
     $("yc-nd").value="";
   }).catch(quaZalo);
+};
+
+/* ---------- Combo giá tốt ---------- */
+function veCombo(){
+  var ds=(window.COMBO||[]).map(function(c,i){
+    var dsp=c.ma.map(timSp).filter(Boolean); if(dsp.length!==c.ma.length) return "";
+    var le=dsp.reduce(function(s,p){return s+(giaBan(p)||0);},0), duGia=dsp.every(function(p){return giaBan(p);});
+    var gc=c.giaCombo && !laDL() ? c.giaCombo : null;
+    return '<div class="combo"><div class="cb-anh">'+dsp.map(function(p){return '<div onclick="xem(\''+esc(p.ma)+'\')">'+imgTag(p,0)+'<span>'+esc(p.ma)+'</span></div>';}).join('<b>+</b>')+'</div>'+
+      '<div class="cb-chu"><b>'+esc(c.ten)+'</b>'+
+      (duGia?'<div class="ghi" style="margin:2px 0">Mua lẻ: '+(gc?'<s>'+tien(le)+'</s>':tien(le))+'</div>':'')+
+      (gc?'<div class="gia">'+tien(gc)+' <small class="cb-tk">Tiết kiệm '+tien(le-gc)+'</small></div>':'<div class="gia lh">Giá combo: Liên hệ</div>')+
+      '<button class="nut nut-xanh nut-rong" style="margin-top:6px;padding:9px" onclick="themCombo('+i+')">+ Thêm cả combo vào giỏ</button></div></div>';
+  }).join("");
+  $("muc-combo").classList.toggle("an", !ds); $("ds-combo").innerHTML=ds;
+}
+window.themCombo=function(i){
+  var c=(window.COMBO||[])[i]; if(!c) return;
+  c.ma.forEach(function(ma){ var d=gio.filter(function(g){return g.ma===ma;})[0]; if(d) d.sl++; else gio.push({ma:ma,sl:1}); });
+  var ghi=$("kh-ghi"), them="Mua "+c.ten+(c.giaCombo?" (giá combo "+tien(c.giaCombo)+")":"");
+  if(ghi.value.indexOf(them)<0) ghi.value = ghi.value ? ghi.value+"; "+them : them;
+  luuGio(); bao(c.giaCombo?"Đã thêm combo. Cửa hàng áp giá combo khi xác nhận đơn.":"Đã thêm combo vào giỏ. Cửa hàng báo giá combo khi xác nhận.");
 };
 
 /* ---------- Chi tiết ---------- */
@@ -471,6 +494,7 @@ window.chonNhom=function(m){ dangNhom=m; veNhom(); veDs(); };
 $("tim").addEventListener("input",function(){ if($("tab-sp").classList.contains("an")) moTab("sp"); veDs(); });
 $("chi-con-hang").addEventListener("change",veDs);
 $("sap-xep").addEventListener("change",veDs);
+$("khoang-gia").addEventListener("change",veDs);
 
 var tb; function bao(s){ var e=$("bao"); e.textContent=s; e.classList.add("hien"); clearTimeout(tb); tb=setTimeout(function(){e.classList.remove("hien");},2600); }
 window.bao=bao;

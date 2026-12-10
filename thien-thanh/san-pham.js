@@ -199,3 +199,10 @@ var TU_VAN = [
           "Lavabo treo tường: gắn thẳng lên tường, tiết kiệm diện tích và chi phí, hợp phòng tắm nhỏ.",
           "Giá lavabo trong catalogue chưa gồm vòi nước và mặt đá, nhớ cộng thêm khi dự trù."]}
 ];
+
+/* Combo giá tốt: ma = danh sách mã sản phẩm; giaCombo = giá cả bộ (để null nếu chưa chốt -> hiện "Liên hệ"). */
+var COMBO = [
+  {ten: "Combo 1 khối + lavabo đặt bàn", ma: ["CK30", "LD01"], giaCombo: null},
+  {ten: "Combo tiết kiệm 2 khối + lavabo treo", ma: ["CD48", "LT04"], giaCombo: null},
+  {ten: "Combo cao cấp", ma: ["CK99", "LV02"], giaCombo: null}
+];
