@@ -160,3 +160,42 @@ var SAN_PHAM = [
    Ảnh để trong img/cong-trinh/<ten-file-anh>.jpg. Danh sách trống thì mục này tự ẩn. */
 var CONG_TRINH = [
 ];
+
+/* ---------- Thông tin cửa hàng, dùng chung cho catalogue và app ---------- */
+var CUA_HANG = {
+  tenDayDu: "Công ty TNHH TM DV Xây Dựng Tín Thuận Phát",
+  diaChi: "Số 576 Lê Văn Cử, Phường Cao Lãnh, Tỉnh Đồng Tháp",
+  banDo: "https://www.google.com/maps/search/?api=1&query=576+L%C3%AA+V%C4%83n+C%E1%BB%AD%2C+Cao+L%C3%A3nh%2C+%C4%90%E1%BB%93ng+Th%C3%A1p",
+  banDoNhung: "https://maps.google.com/maps?q=576+L%C3%AA+V%C4%83n+C%E1%BB%AD%2C+Cao+L%C3%A3nh%2C+%C4%90%E1%BB%93ng+Th%C3%A1p&z=16&output=embed"
+};
+
+/* Mã sản phẩm bán chạy (hiện ở mục "Bán chạy"). Sửa danh sách này theo thực tế. */
+var BAN_CHAY = ["CK30", "CK32", "CD48", "LD01", "LT04", "BM005", "BM001", "UT01"];
+
+/* Mã sản phẩm có mẫu trưng bày tại cửa hàng (hiện nhãn "Có mẫu tại cửa hàng"). Sửa theo thực tế. */
+var CO_MAU = ["CK32", "CK66", "CK67", "CK69", "CK79", "CK99", "CKA300", "CD48", "CD70", "CD07G", "CE01", "CT04",
+  "LB01", "LT04", "LV02", "UT15", "UT01", "BK990"];
+
+/* Chính sách: "Đang cập nhật" sẽ được thay khi cửa hàng chốt nội dung. */
+var CHINH_SACH = [
+  {ten: "Bảo hành", nd: "Đang cập nhật"},
+  {ten: "Đổi trả", nd: "Đang cập nhật"},
+  {ten: "Giao hàng", nd: "Đang cập nhật"},
+  {ten: "Thanh toán", nd: "Đang cập nhật"}
+];
+
+/* Bài tư vấn ngắn: tieuDe, tomTat, doan (mỗi phần tử là 1 đoạn). */
+var TU_VAN = [
+  {tieuDe: "Nên chọn bồn cầu 1 khối hay 2 khối?", tomTat: "Khác nhau ở kiểu dáng, độ dễ lau chùi và giá.",
+   doan: ["Bồn cầu 1 khối: thân và két nước liền nhau, không có khe nối nên dễ lau, dáng gọn và sang hơn. Giá thường cao hơn.",
+          "Bồn cầu 2 khối: két nước rời, giá mềm hơn, dễ thay phụ kiện. Hợp nhà phố, phòng trọ, công trình cần tiết kiệm.",
+          "Trước khi mua nên đo tâm xả (khoảng cách từ tường tới tâm lỗ thoát) và so với thông số kích thước của mẫu."]},
+  {tieuDe: "Cách tính số gạch bông gió theo m²", tomTat: "Khoảng 25 viên cho 1 m², cộng thêm 5% hao hụt.",
+   doan: ["Đo chiều dài × chiều cao bức tường cần ốp để ra số m².",
+          "Số viên = m² × 25, rồi cộng thêm khoảng 5% để bù viên vỡ khi cắt và vận chuyển.",
+          "Ví dụ tường 4 m²: 4 × 25 = 100 viên, cộng 5% là 105 viên. Trong app có ô tính sẵn, nhập m² là ra số viên và thành tiền."]},
+  {tieuDe: "Chọn lavabo đặt bàn hay treo tường?", tomTat: "Tùy diện tích phòng tắm và có mặt đá hay không.",
+   doan: ["Lavabo đặt bàn: đặt trên mặt đá hoặc tủ, đẹp và hiện đại, cần thêm mặt đá.",
+          "Lavabo treo tường: gắn thẳng lên tường, tiết kiệm diện tích và chi phí, hợp phòng tắm nhỏ.",
+          "Giá lavabo trong catalogue chưa gồm vòi nước và mặt đá, nhớ cộng thêm khi dự trù."]}
+];

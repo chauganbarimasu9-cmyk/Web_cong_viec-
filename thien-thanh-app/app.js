@@ -108,10 +108,14 @@ function theSp(p){
     '<div class="the-noi"><div class="ma" onclick="xem(\''+esc(p.ma)+'\')">'+esc(p.ma)+'</div><div class="ten">'+esc(p.ten)+'</div>'+gHtml+
     '<button class="them" '+(tt&&tt.k==="het"?"disabled":"")+' onclick="themGio(\''+esc(p.ma)+'\')">'+(tt&&tt.k==="het"?"Hết hàng":"+ Thêm vào giỏ")+'</button></div></div>';
 }
+function coMau(p){ return (window.CO_MAU||[]).indexOf(p.ma)>=0; }
+function banChay(p){ return (window.BAN_CHAY||[]).indexOf(p.ma)>=0; }
 function nhanThe(p){
-  if(p.nhom==="SALE") return '<span class="nhan-the sale">SALE</span>';
-  if(p.moi) return '<span class="nhan-the moi">MỚI</span>';
-  return '';
+  var m = coMau(p) ? '<span class="nhan-mau">Có mẫu tại cửa hàng</span>' : '';
+  if(p.nhom==="SALE") return '<span class="nhan-the sale">SALE</span>'+m;
+  if(p.moi) return '<span class="nhan-the moi">MỚI</span>'+m;
+  if(banChay(p)) return '<span class="nhan-the ban">BÁN CHẠY</span>'+m;
+  return m;
 }
 function veNhom(){
   var h='<button class="tab'+(dangNhom?"":" chon")+'" onclick="chonNhom(\'\')">Tất cả</button>';
@@ -142,6 +146,8 @@ function veTrangChu(){
   var moi = sp.filter(function(p){return p.moi;}).slice(0,12), sale = sp.filter(function(p){return p.nhom==="SALE";});
   $("muc-moi").classList.toggle("an", !moi.length); $("moi-ve").innerHTML = moi.map(theSp).join("");
   $("muc-sale").classList.toggle("an", !sale.length); $("hang-sale").innerHTML = sale.map(theSp).join("");
+  var bc = (window.BAN_CHAY||[]).map(timSp).filter(Boolean);
+  $("muc-ban-chay").classList.toggle("an", !bc.length); $("ban-chay").innerHTML = bc.map(theSp).join("");
   var ct = window.CONG_TRINH || [];
   $("muc-ct").classList.toggle("an", !ct.length);
   $("cong-trinh").innerHTML = ct.map(function(c){ var a=(c.anh||[])[0];
@@ -165,6 +171,51 @@ function veTaiKhoan(){
 }
 function veLai(){ veNhom(); veDs(); veTrangChu(); veGio(); veTaiKhoan(); if(dangXem) xem(dangXem,true); }
 
+/* ---------- Trang chủ: banner, báo giá miễn phí, chính sách, tư vấn, cửa hàng ---------- */
+function khoiTaoTrangChu(){
+  var CHG = window.CUA_HANG || {};
+  $("lk-bd").href = CHG.banDo || "#";
+  $("ch-ten").textContent = CHG.tenDayDu || "Tín Thuận Phát";
+  $("ch-dc").textContent = CHG.diaChi || "";
+  $("ch-bd").href = CHG.banDo || "#";
+  var bt = {"Bảo hành":"✓","Đổi trả":"⟲","Giao hàng":"🚚","Thanh toán":"₫"};
+  $("cs-luoi").innerHTML = (window.CHINH_SACH||[]).map(function(c){
+    return '<div class="cs"><i>'+(bt[c.ten]||"•")+'</i><div><b>'+esc(c.ten)+'</b><span>'+esc(c.nd)+'</span></div></div>'; }).join("");
+  $("tv-ds").innerHTML = (window.TU_VAN||[]).map(function(t){
+    return '<details class="tv"><summary><span>'+esc(t.tieuDe)+'<small>'+esc(t.tomTat)+'</small></span></summary><div class="tv-noi">'+
+      t.doan.map(function(d){return '<p>'+esc(d)+'</p>';}).join("")+'</div></details>'; }).join("");
+  $("muc-tv").classList.toggle("an", !(window.TU_VAN||[]).length);
+  // Banner trượt
+  var BN=[["CK99","Bồn cầu 1 khối dáng hiện đại"],["LD01","Lavabo đặt bàn"],["BK990","Sale thanh lý, số lượng có hạn"],["BM005","Gạch bông gió 37 mẫu"],["CK32","Bồn cầu Vega vành Rimless"]];
+  var bn=$("banner"), bo=[], bv=0, hen;
+  BN.forEach(function(b){ var p=timSp(b[0]); if(!p||!p.anh[0]) return;
+    var d=document.createElement("div"); d.className="bn-o";
+    d.innerHTML=imgTag(p,0)+'<div class="bn-chu"><b>'+esc(b[1])+'</b>'+(giaBan(p)?'<span>Từ '+tien(giaBan(p))+'</span>':'')+'</div>';
+    d.onclick=function(){ xem(p.ma); }; bn.appendChild(d); bo.push(d); });
+  var ch=document.createElement("div"); ch.className="bn-cham"; bn.appendChild(ch);
+  bo.forEach(function(o,i){ var c=document.createElement("button"); c.setAttribute("aria-label","Ảnh "+(i+1));
+    c.onclick=function(e){ e.stopPropagation(); dat(i); chay(); }; ch.appendChild(c); });
+  function dat(i){ bv=(i+bo.length)%bo.length; bo.forEach(function(o,k){o.classList.toggle("hien",k===bv);});
+    ch.querySelectorAll("button").forEach(function(c,k){c.classList.toggle("chon",k===bv);}); }
+  function chay(){ clearInterval(hen); hen=setInterval(function(){ dat(bv+1); },5000); }
+  if(bo.length){ dat(0); chay(); var x0=null;
+    bn.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+    bn.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ dat(bv+(dx<0?1:-1)); chay(); } x0=null; });
+  } else bn.classList.add("an");
+}
+window.guiYeuCau = function(){
+  var ten=$("yc-ten").value.trim(), sdt=$("yc-sdt").value.trim(), nd=$("yc-nd").value.trim(), tb=$("yc-tb"), nut=$("yc-nut");
+  if(soDt(sdt).length<9){ tb.textContent="Vui lòng nhập số điện thoại đúng."; return; }
+  function quaZalo(){ moZalo("Nhận báo giá – "+(ten||"Khách")+" – "+sdt+(nd?"\n"+nd:"")); tb.textContent=""; nut.disabled=false; }
+  if(THU){ quaZalo(); return; }
+  nut.disabled=true; tb.textContent="Đang gửi…";
+  api({a:"yeuCau", ten:ten, sdt:sdt, nd:nd, nguon:"app"}).then(function(j){
+    if(!j.ok) throw new Error("x");
+    tb.textContent="Đã gửi. Tín Thuận Phát sẽ gọi lại cho anh/chị sớm nhất."; nut.disabled=false;
+    $("yc-nd").value="";
+  }).catch(quaZalo);
+};
+
 /* ---------- Chi tiết ---------- */
 window.xem = function(ma, giuNguyen){
   var p=timSp(ma); if(!p) return; dangXem=ma;
@@ -182,6 +233,7 @@ window.xem = function(ma, giuNguyen){
     (p.vienM2?'<div class="m2"><b>Tính theo m²</b><div class="m2-hang"><input class="o" id="m2-so" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Số m²" oninput="tinhM2(\''+esc(p.ma)+'\')"><span>m²</span></div>'+
       '<div class="ghi" id="m2-kq">Khoảng '+p.vienM2+' viên / m²'+(giaBan(p)?' · ≈ '+tien(giaBan(p)*p.vienM2)+' / m²':'')+'. Nên mua dư 3–5% để bù hao hụt.</div>'+
       '<button class="nut nut-trang nut-rong an" id="m2-them" onclick="themM2(\''+esc(p.ma)+'\')"></button></div>':'')+
+    (coMau(p)?'<div class="ton-hop">✓ Có mẫu trưng bày tại cửa hàng</div>':'')+
     (p.mota?'<p style="margin:8px 0;font-size:14px">'+esc(p.mota)+'</p>':'')+(p.kt?'<div style="font-size:14px"><b>Kích thước:</b> '+esc(p.kt)+'</div>':'')+
     '<div class="tam-nut">'+
       '<button class="nut nut-xanh" '+(tt&&tt.k==="het"?"disabled":"")+' onclick="themGio(\''+esc(p.ma)+'\')">+ Thêm vào giỏ</button>'+
@@ -429,6 +481,6 @@ window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); h
 $("nut-cai").addEventListener("click",function(){ if(hoiCai){ hoiCai.prompt(); hoiCai=null; $("nut-cai").classList.add("an"); } });
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 
-taiDuLieu(); veLai(); veDon();
+khoiTaoTrangChu(); taiDuLieu(); veLai(); veDon();
 var m=location.hash.match(/^#xem=(.+)$/); if(m) xem(decodeURIComponent(m[1]));
 })();

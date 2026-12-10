@@ -40,3 +40,13 @@ Triển khai → Quản lý các bản triển khai → bút chì → Phiên b�
 4. **Triển khai → Quản lý các bản triển khai → bút chì → Phiên bản mới → Triển khai** (giữ nguyên URL).
 
 Từ đó mỗi đơn mới sẽ gửi 1 email có đủ nội dung đơn và link mở Sheets. Xoá ô Giá trị là tắt.
+
+## Khách để lại số nhận báo giá (thêm 12/2026)
+
+Catalogue và app có ô "Nhận báo giá miễn phí". Khách điền tên, số điện thoại, cần tư vấn gì rồi bấm Gửi.
+
+1. Dán lại toàn bộ **Code.gs** mới vào Apps Script, bấm Lưu.
+2. **Triển khai > Quản lý bản triển khai**, bấm cây bút, chọn **Phiên bản mới**, bấm **Triển khai** (giữ nguyên link cũ).
+3. Lần đầu có khách gửi, Sheets tự tạo trang **YeuCau** (Thời gian, Tên, SĐT, Cần tư vấn, Nguồn, Trạng thái) và gửi email tới địa chỉ ở `EMAIL_BAO_DON`.
+
+Chưa làm 2 bước trên thì ô vẫn chạy được: app chép nội dung và mở Zalo để khách gửi trực tiếp.
