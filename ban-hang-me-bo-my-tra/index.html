@@ -53,18 +53,21 @@ img{max-width:100%;display:block}
 .menu-nut span{display:block;width:20px;height:2px;background:var(--vang);margin:4px auto}
 
 /* Hero */
-.hero{background:linear-gradient(90deg,rgba(20,40,29,.95) 0%,rgba(20,40,29,.75) 45%,rgba(20,40,29,.15) 100%),var(--hero-anh,none) center/cover,var(--luc);color:var(--kem);position:relative;overflow:hidden}
-.hero.khong-anh{background:linear-gradient(90deg,rgba(20,40,29,.97) 0%,rgba(20,40,29,.86) 50%,rgba(20,40,29,.35) 100%),repeating-linear-gradient(45deg,#c9a76a 0 14px,#b8955a 14px 28px)}
-.hero .wrap{padding-top:110px;padding-bottom:120px}
-.nhan{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--vang);border-top:1px solid var(--vang);border-bottom:1px solid var(--vang);padding:4px 0}
-.hero h1{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(36px,5.2vw,62px);line-height:1.12;margin:22px 0 18px;max-width:640px}
-.hero h1 i{color:var(--vang);font-weight:500}
-.hero p{max-width:520px;font-size:17px;opacity:.9}
+.hero{background:var(--kem);color:var(--luc);position:relative;overflow:hidden}
+.hero-anh{position:absolute;top:0;right:0;bottom:0;width:62%;background:var(--hero-anh,none) center/cover,repeating-linear-gradient(45deg,#d9bf8c 0 14px,#c9a76a 14px 28px)}
+.hero-anh::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--kem) 0%,rgba(247,241,228,.75) 22%,rgba(247,241,228,0) 55%)}
+.hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:124px}
+.nhan{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--tre2);border-top:1px solid var(--vang);border-bottom:1px solid var(--vang);padding:4px 0}
+.hero h1{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(36px,5.2vw,62px);line-height:1.12;margin:22px 0 18px;max-width:600px;color:var(--luc)}
+.hero h1 i{color:var(--tre2);font-weight:500}
+.hero p{max-width:460px;font-size:17px;color:var(--phu)}
 .hero .nhom-nut{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .nut-vien{color:var(--luc)}
 .so-lieu{background:var(--trang);border:1px solid var(--vien);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);margin:-56px auto 0;position:relative;z-index:2;max-width:900px;box-shadow:0 18px 40px rgba(30,58,43,.12)}
-.so-lieu div{padding:24px 18px;text-align:center}
+.so-lieu div{padding:22px 18px;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.so-lieu svg{width:40px;height:40px;flex:none;color:var(--tre2)}
 .so-lieu div+div{border-left:1px solid var(--vien)}
-.so-lieu b{font-family:"Playfair Display",serif;font-size:30px;color:var(--luc);display:block;line-height:1.1}
+.so-lieu b{font-family:"Playfair Display",serif;font-size:24px;color:var(--luc);display:block;line-height:1.1}
 .so-lieu span{font-size:13.5px;color:var(--phu)}
 
 /* Section chung */
@@ -77,7 +80,7 @@ section{padding:96px 0}
 
 /* Câu chuyện */
 .chuyen{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-.khung-anh{border-radius:20px;aspect-ratio:4/5;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(30,58,43,.18)}
+.khung-anh{border-radius:20px;aspect-ratio:4/3;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(30,58,43,.18)}
 .khung-anh img{width:100%;height:100%;object-fit:cover}
 .khung-anh::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,253,248,.7);border-radius:12px;pointer-events:none}
 .chuyen h3{font-family:"Playfair Display",serif;font-size:30px;color:var(--luc);line-height:1.25;margin:14px 0 18px}
@@ -100,7 +103,7 @@ section{padding:96px 0}
 .loc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
 .loc button{padding:9px 20px;border-radius:999px;border:1px solid var(--vien);background:var(--trang);font-size:14.5px;color:var(--phu)}
 .loc button.on{background:var(--luc);color:var(--kem);border-color:var(--luc)}
-.luoi-sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.luoi-sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
 .sp{background:var(--trang);border:1px solid var(--vien);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
 .sp:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,58,43,.13)}
 .sp-anh{aspect-ratio:4/3;position:relative;overflow:hidden}
@@ -151,7 +154,14 @@ input:focus,textarea:focus{outline:2px solid var(--vang);border-color:transparen
 form .nut{width:100%;justify-content:center;margin-top:20px}
 .thong-bao{font-size:13.5px;color:var(--luc2);margin-top:10px;text-align:center;min-height:20px}
 
-footer{background:#10221A;color:rgba(247,241,228,.7);font-size:13.5px;padding:34px 0 40px;text-align:center}
+footer{background:#10221A;color:rgba(247,241,228,.75);font-size:14px;padding:48px 0 30px}
+.chan{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:32px}
+.chan p{margin-bottom:6px}
+.chan a{color:var(--kem)}
+.lien-ket{display:flex;flex-direction:column;gap:6px}
+.lien-ket strong{color:var(--vang);font-weight:600;margin-bottom:4px}
+.ban-quyen{text-align:center;margin-top:34px;padding-top:20px;border-top:1px solid rgba(201,161,91,.2);font-size:13px}
+@media (max-width:760px){.chan{grid-template-columns:1fr;gap:22px;text-align:center}.lien-ket{align-items:center}}
 footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;letter-spacing:1px}
 
 /* Thanh dưới điện thoại */
@@ -178,11 +188,15 @@ footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;l
 @media (max-width:600px){
   body{font-size:15px;padding-bottom:70px}
   section{padding:68px 0}
-  .hero .wrap{padding-top:64px;padding-bottom:100px}
+  .hero .wrap{padding-top:56px;padding-bottom:100px}
+  .hero-anh{width:100%}
+  .hero-anh::before{background:linear-gradient(180deg,rgba(247,241,228,.96) 0%,rgba(247,241,228,.88) 60%,rgba(247,241,228,.55) 100%)}
+  .so-lieu div{flex-direction:column;text-align:center;gap:4px}
+  .so-lieu svg{width:26px;height:26px}
   .hero p{font-size:15.5px}
   .so-lieu{grid-template-columns:repeat(3,1fr);margin:-48px 16px 0;border-radius:14px}
   .so-lieu div{padding:16px 6px}
-  .so-lieu b{font-size:22px}.so-lieu span{font-size:11.5px;line-height:1.3;display:block}
+  .so-lieu b{font-size:16px}.so-lieu span{font-size:11.5px;line-height:1.3;display:block}
   .moc{grid-template-columns:1fr}
   .moc article{padding:0 0 0 30px}
   .moc article::before{top:4px}
@@ -220,22 +234,23 @@ footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;l
   </div>
 </header>
 
-<section class="hero khong-anh" id="hero" style="padding:0">
+<section class="hero" id="hero" style="padding:0">
+  <div class="hero-anh" id="heroAnh"></div>
   <div class="wrap">
-    <span class="nhan">Làng nghề hơn trăm năm</span>
+    <span class="nhan">Làng nghề truyền thống Đồng Tháp</span>
     <h1>Tinh hoa đan mê bồ,<br><i>lưu giữ hồn quê Đồng Tháp</i></h1>
     <p>Từng nan tre được chẻ, chuốt và đan hoàn toàn bằng tay bởi những người thợ Mỹ Trà, nối tiếp qua nhiều thế hệ.</p>
     <div class="nhom-nut">
-      <a href="#san-pham" class="nut nut-vang">Xem sản phẩm</a>
-      <a href="#cau-chuyen" class="nut nut-vien">Câu chuyện làng nghề</a>
+      <a href="#san-pham" class="nut nut-luc">Xem sản phẩm</a>
+      <a href="#cau-chuyen" class="nut nut-vien">Khám phá làng nghề</a>
     </div>
   </div>
 </section>
 <div class="wrap" style="padding:0">
   <div class="so-lieu">
-    <div><b>100+</b><span>năm hình thành</span></div>
-    <div><b>Nhiều</b><span>thế hệ nối nghề</span></div>
-    <div><b>100%</b><span>đan thủ công</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><p><b>Hơn 100 năm</b><span>hình thành và phát triển</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6 20c0-3.6 2.7-6 6-6s6 2.4 6 6zM0.5 19c0-2.6 1.8-4.6 4.4-4.6 1 0 1.8.3 2.4.7C6 16.4 5.2 18 5.1 19zM23.5 19c0-2.6-1.8-4.6-4.4-4.6-1 0-1.8.3-2.4.7 1.3 1.3 2.1 2.900 2.200 3.900z"/></svg><p><b>Truyền nghề</b><span>qua nhiều thế hệ</span></p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21V9M12 13c-3-1-6-1-9 1 3 1 6 1 9-1zM12 13c3-1 6-1 9 1-3 1-6 1-9-1zM12 10C10 7 9 5 9 2c2 2 3 4 3 8zM12 10c2-3 3-5 3-8-2 2-3 4-3 8z"/></svg><p><b>Thủ công</b><span>từ tre, trúc tự nhiên</span></p></div>
   </div>
 </div>
 
@@ -331,9 +346,12 @@ footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;l
 </section>
 
 <footer>
-  <b class="ten-thuong-hieu">MÊ BỒ MỸ TRÀ</b>
-  <p id="khauHieu" style="margin-top:6px"></p>
-  <p style="margin-top:10px">© <span id="nam"></span> Mê Bồ Mỹ Trà · Làng nghề đan mê bồ Đồng Tháp</p>
+  <div class="wrap chan">
+    <div><b class="ten-thuong-hieu">MÊ BỒ MỸ TRÀ</b><p id="khauHieu" style="margin-top:6px"></p></div>
+    <div id="chanLienHe"></div>
+    <div class="lien-ket"><strong>Liên kết nhanh</strong><a href="#cau-chuyen">Câu chuyện làng nghề</a><a href="#san-pham">Sản phẩm</a><a href="#quy-trinh">Quy trình sản xuất</a><a href="#lien-he">Liên hệ</a></div>
+  </div>
+  <p class="ban-quyen">© <span id="nam"></span> Mê Bồ Mỹ Trà · Làng nghề đan mê bồ Đồng Tháp</p>
 </footer>
 
 <nav class="thanh-duoi" id="thanhDuoi"></nav>
@@ -354,8 +372,8 @@ footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;l
 
   // Ảnh: dùng ảnh trong anh/ nếu có
   var ANH = window.MEBO_ANH || {};
-  if (ANH.hero){ var h=$("#hero"); h.classList.remove("khong-anh"); h.style.setProperty("--hero-anh","url('"+ANH.hero+"')"); }
-  if (ANH.cauChuyen){ $("#anhChuyen").innerHTML = '<img src="'+ANH.cauChuyen+'" alt="Kho mê bồ Mỹ Trà">'; }
+  if (ANH.hero){ $("#heroAnh").style.setProperty("--hero-anh","url('"+ANH.hero+"')"); }
+  if (ANH.cauChuyen){ $("#anhChuyen").innerHTML = '<img src="'+ANH.cauChuyen+'" alt="Nghệ nhân đan mê bồ">'; }
   var tv = ANH.thuVien || [];
   $("#thuVien").innerHTML = (tv.length ? tv : [0,1,2,3,4,5]).map(function(a){
     return typeof a === "string"
@@ -440,6 +458,7 @@ footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;l
   $("#xem").onclick = function(){ this.classList.add("hidden"); };
 
   $("#khauHieu").textContent = CH.khauHieu;
+  $("#chanLienHe").innerHTML = '<p>⌂ '+esc(CH.diaChi)+'</p>'+(CH.dienThoai?'<p>☎ Hotline: <a href="tel:'+so(CH.dienThoai)+'">'+esc(CH.dienThoai)+'</a></p>':'')+(CH.zalo?'<p>Zalo: <a href="'+zaloLink()+'" target="_blank" rel="noopener">'+esc(CH.zalo)+'</a></p>':'')+(CH.banDo?'<p><a href="'+esc(CH.banDo)+'" target="_blank" rel="noopener" style="color:var(--vang)">Xem bản đồ</a></p>':'');
   $("#nam").textContent = new Date().getFullYear();
   veSp(); veChon();
 })();
