@@ -14,28 +14,28 @@ window.MEBO_CAU_HINH = {
 window.MEBO_SAN_PHAM = [
   {
     ma: "MB-C01", ten: "Mê bồ cuộn đan nong mốt", loai: "cuon",
-    anh: "", gia: "Liên hệ",
+    anh: "anh/anh-02.jpg", gia: "Liên hệ",
     kichThuoc: "Nhiều kích thước, đan theo yêu cầu",
     quyCach: "Cuộn, buộc dây",
     moTa: "Nan tre chẻ đều, đan nong mốt truyền thống, dùng quây bồ lúa, làm vách, che chắn."
   },
   {
     ma: "MB-C02", ten: "Mê bồ cuộn nan to", loai: "cuon",
-    anh: "", gia: "Liên hệ",
+    anh: "anh/anh-01.jpg", gia: "Liên hệ",
     kichThuoc: "Nhiều kích thước, đan theo yêu cầu",
     quyCach: "Cuộn, buộc dây",
     moTa: "Nan bản to, dày chắc, chịu lực tốt cho vách nhà, chuồng trại, nhà vườn."
   },
   {
     ma: "MB-T01", ten: "Mê bồ tấm", loai: "tam",
-    anh: "", gia: "Liên hệ",
+    anh: "anh/anh-06.jpg", gia: "Liên hệ",
     kichThuoc: "Nhiều kích thước, đan theo yêu cầu",
     quyCach: "Tấm phẳng, xếp chồng",
     moTa: "Tấm đan phẳng, làm trần, vách trang trí, quán cà phê, homestay phong cách miền Tây."
   },
   {
     ma: "MB-TT01", ten: "Mê bồ trang trí nội thất", loai: "trangtri",
-    anh: "", gia: "Liên hệ",
+    anh: "anh/anh-07.jpg", gia: "Liên hệ",
     kichThuoc: "Theo đơn đặt",
     quyCach: "Làm theo mẫu khách",
     moTa: "Đan theo hoa văn riêng cho nhà hàng, resort, quầy kệ trưng bày."
@@ -51,7 +51,7 @@ window.MEBO_LOAI = [
 
 /* Ảnh chung: điền tên file trong anh/ khi có (VD "anh/hero.jpg"). */
 window.MEBO_ANH = {
-  hero: "",        // ảnh lớn đầu trang
-  cauChuyen: "",   // ảnh người thợ đan
-  thuVien: []      // VD ["anh/1.jpg","anh/2.jpg", ...]
+  hero: "anh/anh-03.jpg",        // ảnh lớn đầu trang
+  cauChuyen: "anh/anh-08.jpg",   // ảnh kho/xưởng
+  thuVien: ["anh/anh-02.jpg","anh/anh-03.jpg","anh/anh-01.jpg","anh/anh-06.jpg","anh/anh-07.jpg","anh/anh-04.jpg"]      // VD ["anh/1.jpg","anh/2.jpg", ...]
 };
