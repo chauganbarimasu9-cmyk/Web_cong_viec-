@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mê Bồ Mỹ Trà · Làng nghề đan mê bồ Đồng Tháp</title>
+<meta name="description" content="Mê Bồ Mỹ Trà: sản phẩm mê bồ đan tre thủ công từ làng nghề hơn trăm năm ở Đồng Tháp. Mê bồ cuộn, mê bồ tấm, đan trang trí theo yêu cầu.">
+<meta name="theme-color" content="#1E3A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A2B'/%3E%3Cpath d='M16 16h32v32H16z' fill='none' stroke='%23C9A15B' stroke-width='4'/%3E%3Cpath d='M16 32h32M32 16v32' stroke='%23C9A15B' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --luc:#1E3A2B; --luc2:#2C5140; --kem:#F7F1E4; --kem2:#EFE5CF; --tre:#D9BF8C; --tre2:#B8955A;
+  --vang:#C9A15B; --chu:#2A251D; --phu:#6B6150; --vien:#E3D6BA; --trang:#FFFDF8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--kem);color:var(--chu);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.hidden{display:none!important}
+
+/* Nền đan tre (thay ảnh khi chưa có ảnh) */
+.dan{background-color:var(--tre);
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px),
+    repeating-linear-gradient(-45deg,rgba(120,85,35,.22) 0 10px,transparent 10px 20px);}
+
+/* Header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(30,58,43,.97);color:var(--kem);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,161,91,.35)}
+.hd .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-dau{width:38px;height:38px;border:2px solid var(--vang);border-radius:8px;display:grid;place-items:center;position:relative}
+.logo-dau::before,.logo-dau::after{content:"";position:absolute;background:var(--vang)}
+.logo-dau::before{width:2px;height:100%}.logo-dau::after{height:2px;width:100%}
+.logo b{font-family:"Playfair Display",serif;font-size:20px;letter-spacing:1.5px;color:var(--vang);display:block;line-height:1.1}
+.logo small{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.nav{margin-left:auto;display:flex;gap:26px;font-size:14.5px}
+.nav a{opacity:.88;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{opacity:1;border-color:var(--vang)}
+.nut{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s}
+.nut-vang{background:var(--vang);color:var(--luc)}
+.nut-vang:hover{background:#d8b36d}
+.nut-vien{border:1px solid currentColor}
+.nut-luc{background:var(--luc);color:var(--kem)}
+.hd .nut{padding:9px 18px;font-size:14px}
+.menu-nut{display:none;margin-left:auto;width:42px;height:42px;border-radius:10px;border:1px solid rgba(201,161,91,.5)}
+.menu-nut span{display:block;width:20px;height:2px;background:var(--vang);margin:4px auto}
+
+/* Hero */
+.hero{background:linear-gradient(90deg,rgba(20,40,29,.95) 0%,rgba(20,40,29,.75) 45%,rgba(20,40,29,.15) 100%),var(--hero-anh,none) center/cover,var(--luc);color:var(--kem);position:relative;overflow:hidden}
+.hero.khong-anh{background:linear-gradient(90deg,rgba(20,40,29,.97) 0%,rgba(20,40,29,.86) 50%,rgba(20,40,29,.35) 100%),repeating-linear-gradient(45deg,#c9a76a 0 14px,#b8955a 14px 28px)}
+.hero .wrap{padding-top:110px;padding-bottom:120px}
+.nhan{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--vang);border-top:1px solid var(--vang);border-bottom:1px solid var(--vang);padding:4px 0}
+.hero h1{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(36px,5.2vw,62px);line-height:1.12;margin:22px 0 18px;max-width:640px}
+.hero h1 i{color:var(--vang);font-weight:500}
+.hero p{max-width:520px;font-size:17px;opacity:.9}
+.hero .nhom-nut{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.so-lieu{background:var(--trang);border:1px solid var(--vien);border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);margin:-56px auto 0;position:relative;z-index:2;max-width:900px;box-shadow:0 18px 40px rgba(30,58,43,.12)}
+.so-lieu div{padding:24px 18px;text-align:center}
+.so-lieu div+div{border-left:1px solid var(--vien)}
+.so-lieu b{font-family:"Playfair Display",serif;font-size:30px;color:var(--luc);display:block;line-height:1.1}
+.so-lieu span{font-size:13.5px;color:var(--phu)}
+
+/* Section chung */
+section{padding:96px 0}
+.tieu-de{text-align:center;max-width:680px;margin:0 auto 52px}
+.tieu-de h2{font-family:"Playfair Display",serif;font-size:clamp(28px,3.6vw,42px);color:var(--luc);line-height:1.2;margin-top:14px}
+.tieu-de p{color:var(--phu);margin-top:12px}
+.hoa-van{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--vang)}
+.hoa-van::before,.hoa-van::after{content:"";width:44px;height:1px;background:currentColor}
+
+/* Câu chuyện */
+.chuyen{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.khung-anh{border-radius:20px;aspect-ratio:4/5;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(30,58,43,.18)}
+.khung-anh img{width:100%;height:100%;object-fit:cover}
+.khung-anh::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,253,248,.7);border-radius:12px;pointer-events:none}
+.chuyen h3{font-family:"Playfair Display",serif;font-size:30px;color:var(--luc);line-height:1.25;margin:14px 0 18px}
+.chuyen p{color:var(--phu);margin-bottom:14px}
+.trich{font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:var(--luc);border-left:3px solid var(--vang);padding-left:18px;margin-top:24px}
+
+/* Dòng thời gian */
+.lich-su{background:var(--luc);color:var(--kem)}
+.lich-su .tieu-de h2{color:var(--kem)}
+.lich-su .tieu-de p{color:rgba(247,241,228,.75)}
+.moc{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+.moc::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:rgba(201,161,91,.5)}
+.moc article{position:relative;padding-top:46px}
+.moc article::before{content:"";position:absolute;top:7px;left:0;width:16px;height:16px;border-radius:50%;background:var(--luc);border:2px solid var(--vang)}
+.moc small{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--vang)}
+.moc h4{font-family:"Playfair Display",serif;font-size:21px;margin:6px 0 10px}
+.moc p{font-size:14.5px;color:rgba(247,241,228,.78)}
+
+/* Sản phẩm */
+.loc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.loc button{padding:9px 20px;border-radius:999px;border:1px solid var(--vien);background:var(--trang);font-size:14.5px;color:var(--phu)}
+.loc button.on{background:var(--luc);color:var(--kem);border-color:var(--luc)}
+.luoi-sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.sp{background:var(--trang);border:1px solid var(--vien);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.sp:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(30,58,43,.13)}
+.sp-anh{aspect-ratio:4/3;position:relative;overflow:hidden}
+.sp-anh img{width:100%;height:100%;object-fit:cover}
+.sp-ma{position:absolute;top:12px;left:12px;background:rgba(30,58,43,.88);color:var(--vang);font-size:12px;letter-spacing:1px;padding:3px 10px;border-radius:999px}
+.sp-than{padding:20px;display:flex;flex-direction:column;flex:1}
+.sp h3{font-family:"Playfair Display",serif;font-size:21px;color:var(--luc);line-height:1.25}
+.sp p{font-size:14px;color:var(--phu);margin:8px 0 14px}
+.sp dl{font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-bottom:16px}
+.sp dt{color:var(--phu)}.sp dd{font-weight:600}
+.sp-cuoi{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px dashed var(--vien);padding-top:14px}
+.sp-gia{font-weight:700;color:var(--tre2)}
+.sp-cuoi button{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--luc);color:var(--kem)}
+.sp-cuoi button.da-chon{background:var(--vang);color:var(--luc)}
+
+/* Quy trình */
+.quy-trinh{background:var(--kem2)}
+.buoc{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:b}
+.buoc div{background:var(--trang);border:1px solid var(--vien);border-radius:16px;padding:26px 20px;text-align:center;counter-increment:b}
+.buoc div::before{content:"0" counter(b);font-family:"Playfair Display",serif;font-size:34px;color:var(--vang);display:block;line-height:1}
+.buoc h4{font-size:16.5px;color:var(--luc);margin:12px 0 6px}
+.buoc p{font-size:13.5px;color:var(--phu)}
+
+/* Thư viện */
+.thu-vien{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.thu-vien figure{border-radius:14px;overflow:hidden;position:relative}
+.thu-vien figure:first-child{grid-column:span 2;grid-row:span 2}
+.thu-vien img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:.4s}
+.thu-vien img:hover{transform:scale(1.04)}
+.thu-vien .cho{display:grid;place-items:center;height:100%;color:rgba(42,37,29,.65);font-size:13px;text-align:center;padding:10px}
+
+/* Liên hệ */
+.lien-he{background:linear-gradient(135deg,var(--luc) 0%,#14281D 100%);color:var(--kem)}
+.lien-he .tieu-de h2{color:var(--kem)}
+.lh{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
+.tt div{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(201,161,91,.25)}
+.tt b{display:block;color:var(--vang);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.tt .ico{width:40px;height:40px;border-radius:50%;border:1px solid var(--vang);display:grid;place-items:center;flex:none;color:var(--vang)}
+form{background:var(--trang);color:var(--chu);border-radius:20px;padding:30px}
+form h3{font-family:"Playfair Display",serif;color:var(--luc);font-size:24px;margin-bottom:6px}
+form .goi-y{font-size:13.5px;color:var(--phu);margin-bottom:18px}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px;color:var(--luc)}
+input,textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--vien);border-radius:10px;padding:11px 14px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--vang);border-color:transparent}
+.chon-sp{display:flex;flex-wrap:wrap;gap:8px;min-height:20px}
+.chon-sp span{background:var(--kem2);border-radius:999px;padding:4px 12px;font-size:13px}
+.chon-sp span button{margin-left:6px;color:var(--phu)}
+form .nut{width:100%;justify-content:center;margin-top:20px}
+.thong-bao{font-size:13.5px;color:var(--luc2);margin-top:10px;text-align:center;min-height:20px}
+
+footer{background:#10221A;color:rgba(247,241,228,.7);font-size:13.5px;padding:34px 0 40px;text-align:center}
+footer b{color:var(--vang);font-family:"Playfair Display",serif;font-size:18px;letter-spacing:1px}
+
+/* Thanh dưới điện thoại */
+.thanh-duoi{display:none}
+
+/* Xem ảnh lớn */
+.xem{position:fixed;inset:0;background:rgba(10,20,14,.92);z-index:90;display:grid;place-items:center;padding:20px}
+.xem img{max-height:88vh;border-radius:12px}
+.xem button{position:absolute;top:16px;right:20px;color:#fff;font-size:34px}
+
+@media (max-width:960px){
+  .nav,.hd .nut{display:none}
+  .menu-nut{display:block}
+  .nav.mo{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:var(--luc);padding:8px 20px 18px;border-bottom:1px solid rgba(201,161,91,.35)}
+  .nav.mo a{padding:13px 0;border-bottom:1px solid rgba(201,161,91,.18)}
+  .chuyen,.lh{grid-template-columns:1fr;gap:36px}
+  .khung-anh{aspect-ratio:4/3}
+  .moc{grid-template-columns:1fr 1fr;gap:30px 22px}
+  .moc::before{display:none}
+  .buoc{grid-template-columns:1fr 1fr}
+  .buoc div:last-child{grid-column:span 2}
+  .thu-vien{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+}
+@media (max-width:600px){
+  body{font-size:15px;padding-bottom:70px}
+  section{padding:68px 0}
+  .hero .wrap{padding-top:64px;padding-bottom:100px}
+  .hero p{font-size:15.5px}
+  .so-lieu{grid-template-columns:repeat(3,1fr);margin:-48px 16px 0;border-radius:14px}
+  .so-lieu div{padding:16px 6px}
+  .so-lieu b{font-size:22px}.so-lieu span{font-size:11.5px;line-height:1.3;display:block}
+  .moc{grid-template-columns:1fr}
+  .moc article{padding:0 0 0 30px}
+  .moc article::before{top:4px}
+  .luoi-sp{grid-template-columns:1fr}
+  .buoc{grid-template-columns:1fr}
+  .buoc div:last-child{grid-column:auto}
+  .buoc div{display:grid;grid-template-columns:52px 1fr;text-align:left;align-items:center;padding:16px}
+  .buoc div::before{grid-row:span 2}
+  .buoc h4{margin:0}
+  form{padding:22px}
+  .logo small{font-size:9px;letter-spacing:1px;white-space:nowrap}
+  .logo b{font-size:17px}
+  .thanh-duoi{display:grid;grid-template-columns:repeat(var(--so-nut,3),1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--luc);border-top:1px solid var(--vang);padding-bottom:env(safe-area-inset-bottom)}
+  .thanh-duoi a{padding:12px 4px;text-align:center;color:var(--kem);font-size:13px;font-weight:600}
+  .thanh-duoi a+a{border-left:1px solid rgba(201,161,91,.3)}
+  .thanh-duoi a.chinh{background:var(--vang);color:var(--luc)}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo"><span class="logo-dau"></span><span><b class="ten-thuong-hieu">MÊ BỒ MỸ TRÀ</b><small>Làng nghề truyền thống Đồng Tháp</small></span></a>
+    <nav class="nav" id="nav">
+      <a href="#cau-chuyen">Câu chuyện</a>
+      <a href="#lich-su">Lịch sử</a>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#thu-vien">Thư viện</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a href="#lien-he" class="nut nut-vang">Đặt hàng</a>
+    <button class="menu-nut" id="menuNut" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero khong-anh" id="hero" style="padding:0">
+  <div class="wrap">
+    <span class="nhan">Làng nghề hơn trăm năm</span>
+    <h1>Tinh hoa đan mê bồ,<br><i>lưu giữ hồn quê Đồng Tháp</i></h1>
+    <p>Từng nan tre được chẻ, chuốt và đan hoàn toàn bằng tay bởi những người thợ Mỹ Trà, nối tiếp qua nhiều thế hệ.</p>
+    <div class="nhom-nut">
+      <a href="#san-pham" class="nut nut-vang">Xem sản phẩm</a>
+      <a href="#cau-chuyen" class="nut nut-vien">Câu chuyện làng nghề</a>
+    </div>
+  </div>
+</section>
+<div class="wrap" style="padding:0">
+  <div class="so-lieu">
+    <div><b>100+</b><span>năm hình thành</span></div>
+    <div><b>Nhiều</b><span>thế hệ nối nghề</span></div>
+    <div><b>100%</b><span>đan thủ công</span></div>
+  </div>
+</div>
+
+<section id="cau-chuyen">
+  <div class="wrap chuyen">
+    <div class="khung-anh dan" id="anhChuyen"></div>
+    <div>
+      <span class="hoa-van">Câu chuyện từ làng nghề</span>
+      <h3>Từ bồ lúa ngày mùa đến sản phẩm thủ công tinh tế</h3>
+      <p>Nghề đan mê bồ ở Mỹ Trà, Đồng Tháp ra đời từ nhu cầu rất đời thường của người nông dân ven sông Tiền: quây bồ chứa lúa sau mỗi vụ gặt. Từ cây tre, cây trúc quanh nhà, người thợ chẻ nan, chuốt mỏng rồi đan thành những tấm mê bền chắc.</p>
+      <p>Hơn một thế kỷ trôi qua, kỹ thuật chẻ nan, chuốt tre và đan nong mốt vẫn được truyền từ cha mẹ sang con cháu. Mỗi tấm mê bồ mang theo kinh nghiệm, sự khéo léo và nhịp sống lao động của người dân miền Tây.</p>
+      <p class="trich">“Mỗi tấm mê bồ là một lát cắt của ký ức làng quê.”</p>
+    </div>
+  </div>
+</section>
+
+<section class="lich-su" id="lich-su">
+  <div class="wrap">
+    <div class="tieu-de">
+      <span class="hoa-van">Hành trình phát triển</span>
+      <h2>Hơn trăm năm giữ lửa nghề đan</h2>
+      <p>Những dấu mốc gắn với làng nghề mê bồ Mỹ Trà.</p>
+    </div>
+    <div class="moc">
+      <article><small>Hình thành</small><h4>Cuối thế kỷ XIX</h4><p>Nghề đan mê bồ xuất hiện ở Mỹ Trà, phục vụ việc quây bồ chứa lúa của bà con vùng đồng bằng.</p></article>
+      <article><small>Hưng thịnh</small><h4>Những năm 1970</h4><p>Hàng trăm hộ gia đình cùng làm nghề; tiếng chẻ tre, đan mê vang khắp xóm làng. Nhiều nhà có bốn thế hệ nối nghề.</p></article>
+      <article><small>Chuyển mình</small><h4>Thời kỳ đổi mới</h4><p>Nhu cầu bồ lúa giảm, người thợ làm thêm nhiều loại mê với độ dày, kích thước và công dụng khác nhau.</p></article>
+      <article><small>Gìn giữ</small><h4>Năm 2019 đến nay</h4><p>Hội quán Làng Tre ra đời, liên kết người làm nghề, đưa mê bồ vào nhà vườn, quán xá, trang trí nội thất.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="san-pham">
+  <div class="wrap">
+    <div class="tieu-de">
+      <span class="hoa-van">Sản phẩm</span>
+      <h2>Sản phẩm từ bàn tay người thợ</h2>
+      <p>Bền chắc, thân thiện môi trường, mang đậm giá trị truyền thống. Nhận đan theo kích thước riêng.</p>
+    </div>
+    <div class="loc" id="loc"></div>
+    <div class="luoi-sp" id="luoiSp"></div>
+  </div>
+</section>
+
+<section class="quy-trinh" id="quy-trinh">
+  <div class="wrap">
+    <div class="tieu-de">
+      <span class="hoa-van">Quy trình</span>
+      <h2>Năm công đoạn thủ công</h2>
+      <p>Không máy móc, mọi bước đều do tay người thợ thực hiện.</p>
+    </div>
+    <div class="buoc">
+      <div><h4>Chọn tre, trúc</h4><p>Chọn cây đủ tuổi, thân thẳng, nan dẻo và bền.</p></div>
+      <div><h4>Róc cành, phơi</h4><p>Làm sạch, phơi nắng để nguyên liệu khô đều.</p></div>
+      <div><h4>Chẻ và chuốt nan</h4><p>Chẻ nan đều bản, chuốt mỏng mịn bằng dao tay.</p></div>
+      <div><h4>Đan mê</h4><p>Đan nong mốt truyền thống, khít và đều tay.</p></div>
+      <div><h4>Hoàn thiện</h4><p>Kiểm tra, cuộn hoặc xếp tấm, buộc dây giao khách.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="thu-vien">
+  <div class="wrap">
+    <div class="tieu-de">
+      <span class="hoa-van">Thư viện</span>
+      <h2>Hình ảnh thực tế tại cơ sở</h2>
+    </div>
+    <div class="thu-vien" id="thuVien"></div>
+  </div>
+</section>
+
+<section class="lien-he" id="lien-he">
+  <div class="wrap">
+    <div class="tieu-de">
+      <span class="hoa-van">Liên hệ</span>
+      <h2>Tư vấn và đặt hàng</h2>
+    </div>
+    <div class="lh">
+      <div class="tt" id="thongTin"></div>
+      <form id="form">
+        <h3>Gửi yêu cầu đặt hàng</h3>
+        <p class="goi-y">Điền thông tin, bấm gửi: nội dung được chép sẵn và mở Zalo để chị/anh gửi cho cơ sở.</p>
+        <label>Sản phẩm quan tâm</label>
+        <div class="chon-sp" id="chonSp"><em style="font-size:13px;color:var(--phu)">Bấm “Chọn” ở sản phẩm để thêm vào đây</em></div>
+        <label for="ten">Tên của bạn</label><input id="ten" required>
+        <label for="sdt">Số điện thoại</label><input id="sdt" type="tel" inputmode="tel" required>
+        <label for="ghichu">Kích thước, số lượng, địa chỉ giao</label><textarea id="ghichu" rows="3"></textarea>
+        <button class="nut nut-luc" type="submit">Gửi qua Zalo</button>
+        <div class="thong-bao" id="thongBao"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b class="ten-thuong-hieu">MÊ BỒ MỸ TRÀ</b>
+  <p id="khauHieu" style="margin-top:6px"></p>
+  <p style="margin-top:10px">© <span id="nam"></span> Mê Bồ Mỹ Trà · Làng nghề đan mê bồ Đồng Tháp</p>
+</footer>
+
+<nav class="thanh-duoi" id="thanhDuoi"></nav>
+<div class="xem hidden" id="xem"><button aria-label="Đóng">×</button><img alt=""></div>
+
+<script src="san-pham.js"></script>
+<script>
+(function(){
+  var CH = window.MEBO_CAU_HINH, SP = window.MEBO_SAN_PHAM, LOAI = window.MEBO_LOAI;
+  var KHOA = "bh_mebo_chon";
+  var $ = function(s){return document.querySelector(s)};
+  var chon = [];
+  try{ chon = JSON.parse(localStorage.getItem(KHOA)) || []; }catch(e){}
+
+  function so(x){ return (x||"").replace(/\D/g,""); }
+  function zaloLink(){ return CH.zalo ? "https://zalo.me/" + so(CH.zalo) : ""; }
+  function esc(s){ return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}); }
+
+  // Ảnh: dùng ảnh trong anh/ nếu có
+  var ANH = window.MEBO_ANH || {};
+  if (ANH.hero){ var h=$("#hero"); h.classList.remove("khong-anh"); h.style.setProperty("--hero-anh","url('"+ANH.hero+"')"); }
+  if (ANH.cauChuyen){ $("#anhChuyen").innerHTML = '<img src="'+ANH.cauChuyen+'" alt="Kho mê bồ Mỹ Trà">'; }
+  var tv = ANH.thuVien || [];
+  $("#thuVien").innerHTML = (tv.length ? tv : [0,1,2,3,4,5]).map(function(a){
+    return typeof a === "string"
+      ? '<figure><img src="'+a+'" alt="Mê bồ Mỹ Trà" loading="lazy"></figure>'
+      : '<figure class="dan"><div class="cho">Ảnh thực tế</div></figure>';
+  }).join("");
+
+  // Lọc + sản phẩm
+  var loaiDang = "tat-ca";
+  $("#loc").innerHTML = LOAI.map(function(l){return '<button data-l="'+l.ma+'"'+(l.ma===loaiDang?' class="on"':'')+'>'+l.ten+'</button>'}).join("");
+  $("#loc").onclick = function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    loaiDang = b.dataset.l;
+    [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});
+    veSp();
+  };
+  function veSp(){
+    $("#luoiSp").innerHTML = SP.filter(function(p){return loaiDang==="tat-ca"||p.loai===loaiDang}).map(function(p){
+      var co = chon.indexOf(p.ma) > -1;
+      return '<article class="sp"><div class="sp-anh'+(p.anh?'':' dan')+'">'+(p.anh?'<img src="'+esc(p.anh)+'" alt="'+esc(p.ten)+'" loading="lazy">':'')+
+        '<span class="sp-ma">'+esc(p.ma)+'</span></div><div class="sp-than"><h3>'+esc(p.ten)+'</h3><p>'+esc(p.moTa)+'</p>'+
+        '<dl><dt>Kích thước</dt><dd>'+esc(p.kichThuoc)+'</dd><dt>Quy cách</dt><dd>'+esc(p.quyCach)+'</dd></dl>'+
+        '<div class="sp-cuoi"><span class="sp-gia">'+esc(p.gia||"Liên hệ")+'</span><button data-ma="'+esc(p.ma)+'"'+(co?' class="da-chon"':'')+'>'+(co?'✓ Đã chọn':'Chọn')+'</button></div></div></article>';
+    }).join("");
+  }
+  $("#luoiSp").onclick = function(e){
+    var b = e.target.closest("button[data-ma]"); if(!b) return;
+    var i = chon.indexOf(b.dataset.ma);
+    if (i>-1) chon.splice(i,1); else chon.push(b.dataset.ma);
+    luu(); veSp(); veChon();
+  };
+  function luu(){ try{ localStorage.setItem(KHOA, JSON.stringify(chon)); }catch(e){} }
+  function veChon(){
+    var box = $("#chonSp");
+    if (!chon.length){ box.innerHTML = '<em style="font-size:13px;color:var(--phu)">Bấm “Chọn” ở sản phẩm để thêm vào đây</em>'; return; }
+    box.innerHTML = chon.map(function(ma){
+      var p = SP.filter(function(x){return x.ma===ma})[0]; if(!p) return "";
+      return '<span>'+esc(p.ten)+'<button type="button" data-bo="'+esc(ma)+'" aria-label="Bỏ">×</button></span>';
+    }).join("");
+  }
+  $("#chonSp").onclick = function(e){
+    var b = e.target.closest("[data-bo]"); if(!b) return;
+    chon.splice(chon.indexOf(b.dataset.bo),1); luu(); veSp(); veChon();
+  };
+
+  // Thông tin liên hệ
+  var dong = [];
+  dong.push(['⌂','Địa chỉ', esc(CH.diaChi) + (CH.banDo?' · <a href="'+esc(CH.banDo)+'" target="_blank" rel="noopener" style="color:var(--vang)">Xem bản đồ</a>':'')]);
+  if (CH.dienThoai) dong.push(['☎','Điện thoại','<a href="tel:'+so(CH.dienThoai)+'">'+esc(CH.dienThoai)+'</a>']);
+  if (CH.zalo) dong.push(['Z','Zalo tư vấn','<a href="'+zaloLink()+'" target="_blank" rel="noopener">'+esc(CH.zalo)+'</a>']);
+  dong.push(['◷','Giờ làm việc', esc(CH.gioMo)]);
+  $("#thongTin").innerHTML = dong.map(function(d){return '<div><span class="ico">'+d[0]+'</span><span><b>'+d[1]+'</b>'+d[2]+'</span></div>'}).join("");
+
+  // Thanh dưới điện thoại
+  var nut = [];
+  if (CH.dienThoai) nut.push('<a href="tel:'+so(CH.dienThoai)+'">☎ Gọi</a>');
+  if (CH.zalo) nut.push('<a href="'+zaloLink()+'" target="_blank" rel="noopener">Zalo</a>');
+  nut.push('<a href="#lien-he" class="chinh">Đặt hàng</a>');
+  var td = $("#thanhDuoi"); td.innerHTML = nut.join(""); td.style.setProperty("--so-nut", nut.length);
+
+  // Form: chép nội dung rồi mở Zalo
+  $("#form").onsubmit = function(e){
+    e.preventDefault();
+    var ten = $("#ten").value.trim(), sdt = $("#sdt").value.trim(), gc = $("#ghichu").value.trim();
+    var ds = chon.map(function(ma){var p=SP.filter(function(x){return x.ma===ma})[0];return p?("- "+p.ma+" "+p.ten):""}).join("\n");
+    var nd = "Yêu cầu đặt hàng " + CH.thuongHieu + "\nTên: "+ten+"\nSĐT: "+sdt+(ds?"\nSản phẩm:\n"+ds:"")+(gc?"\nGhi chú: "+gc:"");
+    var tb = $("#thongBao");
+    function mo(){
+      if (zaloLink()){ tb.textContent = "Đã chép nội dung. Dán vào khung chat Zalo rồi bấm gửi."; window.open(zaloLink(),"_blank"); }
+      else if (CH.dienThoai){ tb.textContent = "Đã chép nội dung. Vui lòng gọi " + CH.dienThoai + "."; }
+      else { tb.textContent = "Đã chép nội dung đặt hàng."; }
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(nd).then(mo, mo); else mo();
+  };
+
+  // Menu điện thoại
+  $("#menuNut").onclick = function(){ $("#nav").classList.toggle("mo"); };
+  $("#nav").onclick = function(e){ if(e.target.tagName==="A") this.classList.remove("mo"); };
+
+  // Xem ảnh lớn
+  $("#thuVien").onclick = function(e){ if(e.target.tagName==="IMG"){ $("#xem img").src=e.target.src; $("#xem").classList.remove("hidden"); } };
+  $("#xem").onclick = function(){ this.classList.add("hidden"); };
+
+  $("#khauHieu").textContent = CH.khauHieu;
+  $("#nam").textContent = new Date().getFullYear();
+  veSp(); veChon();
+})();
+</script>
+</body>
+</html>
