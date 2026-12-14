@@ -2,7 +2,7 @@
    Sửa số điện thoại, Zalo, địa chỉ, giá ở file này; không cần sửa index.html.
    Ảnh: đặt vào thư mục anh/ rồi ghi tên file vào "anh". Để "" sẽ hiện nền đan tre thay ảnh. */
 window.MEBO_CAU_HINH = {
-  thuongHieu: "Mê Bồ Mỹ Trà",
+  thuongHieu: "Mê Bồ Mỹ Trà - Chú Út",
   khauHieu: "Giữ lửa nghề xưa, lan tỏa giá trị Việt",
   dienThoai: "0795 855 822",
   zalo: "0795 855 822",
@@ -14,21 +14,21 @@ window.MEBO_CAU_HINH = {
 window.MEBO_SAN_PHAM = [
   {
     ma: "MB-C01", ten: "Mê bồ cuộn", loai: "cuon",
-    anh: "anh/anh-02.jpg", gia: "Liên hệ",
+    anh: "anh/cuon-1.jpg", gia: "Liên hệ",
     kichThuoc: "Nhiều kích thước, đan theo yêu cầu",
     quyCach: "Cuộn, buộc dây",
     moTa: "Đa dạng kích thước, bền chắc, sử dụng linh hoạt: quây bồ lúa, làm vách, che chắn."
   },
   {
     ma: "MB-D01", ten: "Mê bồ đan thủ công", loai: "dan",
-    anh: "anh/tho-dan-tay.jpg", gia: "Liên hệ",
+    anh: "anh/dan-mau.jpg", gia: "Liên hệ",
     kichThuoc: "Theo đơn đặt",
     quyCach: "Đan tay theo mẫu",
     moTa: "Sợi đan chắc, đều, giữ được vẻ mộc mạc tự nhiên. Nhận đan theo hoa văn, kích thước riêng."
   },
   {
     ma: "MB-T01", ten: "Mê bồ tấm", loai: "tam",
-    anh: "anh/anh-06.jpg", gia: "Liên hệ",
+    anh: "anh/tam.jpg", gia: "Liên hệ",
     kichThuoc: "Nhiều kích thước, cắt theo yêu cầu",
     quyCach: "Tấm, xếp chồng",
     moTa: "Phù hợp lót sàn, làm vách, che nắng, trang trí nhà vườn, quán xá."
@@ -44,7 +44,7 @@ window.MEBO_LOAI = [
 
 /* Ảnh chung: điền tên file trong anh/ khi có (VD "anh/hero.jpg"). */
 window.MEBO_ANH = {
-  hero: "anh/anh-03.jpg",        // ảnh lớn đầu trang
-  cauChuyen: "anh/nghe-nhan.jpg", // nghệ nhân đan mê
-  thuVien: ["anh/tho-dan-tay.jpg","anh/xuong-dan.jpg","anh/anh-02.jpg","anh/anh-03.jpg","anh/anh-01.jpg","anh/anh-06.jpg","anh/anh-07.jpg","anh/anh-04.jpg","anh/anh-08.jpg"]      // VD ["anh/1.jpg","anh/2.jpg", ...]
+  hero: "anh/cuon-3.jpg",        // ảnh lớn đầu trang
+  cauChuyen: "anh/dan-1.jpg", // nghệ nhân đan mê
+  thuVien: ["anh/dan-2.jpg","anh/xuong.jpg","anh/cuon-2.jpg","anh/dan-3.jpg","anh/dan-4.jpg","anh/cuon-1.jpg","anh/dan-5.jpg","anh/tam.jpg","anh/cuon-3.jpg"]      // VD ["anh/1.jpg","anh/2.jpg", ...]
 };
