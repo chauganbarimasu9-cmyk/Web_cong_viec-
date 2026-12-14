@@ -13,33 +13,33 @@ window.MEBO_CAU_HINH = {
 
 window.MEBO_SAN_PHAM = [
   {
-    ma: "MB-C01", ten: "Mê bồ cuộn", loai: "cuon",
-    anh: "anh/cuon-1.jpg", gia: "Liên hệ",
-    kichThuoc: "Nhiều kích thước, đan theo yêu cầu",
+    ma: "MB-CAT", ten: "Mê bồ cật (mê vỏ)", loai: "cat",
+    anh: "anh/cuon-2.jpg", gia: "Liên hệ",
+    kichThuoc: "Có sẵn 1,2 m · 1 m · 0,5 m",
     quyCach: "Cuộn, buộc dây",
-    moTa: "Đa dạng kích thước, bền chắc, sử dụng linh hoạt: quây bồ lúa, làm vách, che chắn."
+    moTa: "Đan từ lớp vỏ ngoài của tre, trúc nên rất cứng cáp, bề mặt bóng đẹp, chịu nắng mưa tốt. Chuyên làm trần nhà, ốp tường trang trí quán xá, khu du lịch sinh thái."
   },
   {
-    ma: "MB-D01", ten: "Mê bồ đan thủ công", loai: "dan",
+    ma: "MB-RUOT", ten: "Mê bồ ruột", loai: "ruot",
+    anh: "anh/tam.jpg", gia: "Liên hệ",
+    kichThuoc: "Có sẵn 1,2 m · 1 m · 0,5 m",
+    quyCach: "Cuộn, buộc dây",
+    moTa: "Đan từ phần ruột tre, trúc, mềm dẻo, giá thành rẻ. Thường dùng lót sàn, làm vách ngăn tạm hoặc bầu cây."
+  },
+  {
+    ma: "MB-DAT", ten: "Mê bồ đan theo yêu cầu", loai: "dat",
     anh: "anh/dan-mau.jpg", gia: "Liên hệ",
     kichThuoc: "Theo đơn đặt",
     quyCach: "Đan tay theo mẫu",
-    moTa: "Sợi đan chắc, đều, giữ được vẻ mộc mạc tự nhiên. Nhận đan theo hoa văn, kích thước riêng."
-  },
-  {
-    ma: "MB-T01", ten: "Mê bồ tấm", loai: "tam",
-    anh: "anh/tam.jpg", gia: "Liên hệ",
-    kichThuoc: "Nhiều kích thước, cắt theo yêu cầu",
-    quyCach: "Tấm, xếp chồng",
-    moTa: "Phù hợp lót sàn, làm vách, che nắng, trang trí nhà vườn, quán xá."
+    moTa: "Nhận đan theo kích thước, hoa văn riêng cho công trình, nhà vườn, quán xá."
   }
 ];
 
 window.MEBO_LOAI = [
   { ma: "tat-ca", ten: "Tất cả" },
-  { ma: "cuon", ten: "Mê bồ cuộn" },
-  { ma: "dan", ten: "Đan thủ công" },
-  { ma: "tam", ten: "Mê bồ tấm" }
+  { ma: "cat", ten: "Mê bồ cật" },
+  { ma: "ruot", ten: "Mê bồ ruột" },
+  { ma: "dat", ten: "Đan theo yêu cầu" }
 ];
 
 /* Ảnh chung: điền tên file trong anh/ khi có (VD "anh/hero.jpg"). */
