@@ -126,6 +126,10 @@ button{font:inherit;cursor:pointer}
 .noi{position:fixed;left:0;right:0;bottom:0;z-index:9;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--den);box-shadow:0 -2px 14px rgba(0,0,0,.35)}
 .noi .nut{width:100%}
 .bao{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--nau);color:#fff;border:1px solid var(--vang2);border-radius:12px;padding:12px 18px;font-size:15px;z-index:10}
+dialog{margin:auto;border:1px solid var(--vang2);border-radius:20px;background:var(--den);padding:12px;max-width:calc(100% - 24px);max-height:none}
+dialog::backdrop{background:rgba(5,3,1,.82)}
+dialog video{display:block;height:min(78vh,900px);max-width:100%;aspect-ratio:9/16;border-radius:12px;background:#000}
+dialog .nut{width:100%;margin-top:12px;min-height:48px}
 [hidden]{display:none!important}
 
 @media(max-width:1080px){
@@ -181,7 +185,7 @@ button{font:inherit;cursor:pointer}
       <p>Có link riêng để gắn vào TikTok, Facebook. Khách bấm vào là biết bạn kinh doanh gì, xem sản phẩm rồi nhắn Zalo đặt hàng.</p>
       <div class="hang-nut">
         <a class="nut nut-vang" href="#lien-he" data-zalo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Nhắn Zalo tư vấn</a>
-        <a class="nut nut-vien" href="#mau">Xem web đã làm</a>
+        <a class="nut nut-vien" id="mo-video" href="video/webup.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Xem video giới thiệu</a>
       </div>
     </div>
     <div class="dau-anh"><img src="anh/thiet-bi.webp" width="1720" height="960" alt="Trang web hiển thị trên máy tính, máy tính bảng và điện thoại : MienTay Lodge, Tín Thuận Phát và Mê Bồ Mỹ Trà"></div>
@@ -243,6 +247,7 @@ button{font:inherit;cursor:pointer}
 </div></section>
 
 <div class="noi"><a class="nut nut-vang" href="#lien-he" data-zalo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg>Nhắn Zalo tư vấn</a></div>
+<dialog id="hop-video" aria-label="Video giới thiệu WebUp"><video id="video" src="video/webup.mp4" poster="video/bia.jpg" preload="none" controls playsinline></video><button class="nut nut-vang" type="button" id="dong-video">Đóng video</button></dialog>
 <div class="bao" id="bao" role="status" hidden></div>
 
 <script src="lien-he.js"></script>
@@ -256,6 +261,13 @@ document.querySelectorAll('[data-nganh]').forEach(a=>a.addEventListener('click',
 const link='https://zalo.me/'+zalo;
 if(zalo)document.querySelectorAll('[data-zalo]').forEach(a=>{a.href=link;a.target='_blank';a.rel='noopener'});
 if(goi){$('so').hidden=false;$('so').href='tel:'+goi;$('so').textContent=L.dienThoai||L.zalo}
+const hop=$('hop-video'),vd=$('video');
+if(hop.showModal){
+  $('mo-video').onclick=e=>{e.preventDefault();hop.showModal();vd.currentTime=0;vd.play().catch(()=>{})};
+  $('dong-video').onclick=()=>hop.close();
+  hop.onclick=e=>{if(e.target===hop)hop.close()};
+  hop.onclose=()=>vd.pause();
+}
 let hen;
 const bao=t=>{$('bao').textContent=t;$('bao').hidden=false;clearTimeout(hen);hen=setTimeout(()=>$('bao').hidden=true,5000)};
 const chep=t=>{
