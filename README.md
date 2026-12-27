@@ -30,3 +30,6 @@ Thư mục `kv27/` là bản riêng y như bản chính, chỉ khác danh sách 
 - Web: `https://chauganbarimasu9-cmyk.github.io/Web_cong_viec-/kv27/`
 - Tờ in: `.../kv27/to-roi.html`, tờ điện thoại: `.../kv27/to-roi-web.html`
 - Danh sách cửa hàng: `kv27/dai-ly.js`. Ảnh dùng chung `assets/img/`. Sửa giao diện bản chính thì nhớ chép sang `kv27/` (trừ `dai-ly.js` và chữ "Cần Thơ", số đại lý).
+
+## Trang quảng cáo dịch vụ làm web
+Thư mục `lam-web/` là trang riêng, không liên quan các trang Đồng Tâm. Logo, tên, số Zalo sửa ở `lam-web/lien-he.js`.
